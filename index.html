@@ -1,1096 +1,1334 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Vultrix</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VULTRIX | Enterprise IT Infrastructure &amp; Digital Solutions</title>
+  <meta name="description" content="Vultrix delivers mission-critical IT infrastructure, cloud architecture, cybersecurity operations, managed IT support, and bespoke digital transformation solutions." />
+  
+     <!-- Neon SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="images/logo.png"
+  />
 
-    <!-- Bootstrap 5 CSS (CDN) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
-    <link href="css/upbutton.css" rel="stylesheet" />
-    <link rel="icon" type="image/x-icon" href="images/logo.png">
+  <!-- Google Fonts: Orbitron (Display), Exo 2 (Body/UI), JetBrains Mono (Technical Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#06080d',
+            navydeep: '#0D2533',
+            navysurface: '#0a1622',
+            cyanv: '#00f0ff',
+            magentav: '#ff2a85',
+            goldv: '#f5b749',
+          },
+          fontFamily: {
+            display: ['"Orbitron"', 'sans-serif'],
+            sans: ['"Exo 2"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          backgroundImage: {
+            'cyber-grid':
+              'linear-gradient(to right, rgba(0, 240, 255, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 240, 255, 0.045) 1px, transparent 1px)',
+          },
+          boxShadow: {
+            'cyan-glow': '0 0 28px rgba(0, 240, 255, 0.22)',
+            'magenta-glow': '0 0 28px rgba(255, 42, 133, 0.22)',
+            'gold-glow': '0 0 24px rgba(245, 183, 73, 0.2)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom Glassmorphism & Enterprise Tech Styling */
+    :root {
+      --bg-obsidian: #06080d;
+      --bg-navy: #0d2533;
+      --accent-cyan: #00f0ff;
+      --accent-magenta: #ff2a85;
+      --accent-gold: #f5b749;
+    }
+
+    body {
+      background-color: #06080d;
+      color: #e2e8f0;
+      font-family: 'Exo 2', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle animated ambient glow orbs */
+    .ambient-orb-cyan {
+      background: radial-gradient(circle, rgba(0, 240, 255, 0.16) 0%, rgba(13, 37, 51, 0.05) 48%, transparent 72%);
+    }
+
+    .ambient-orb-magenta {
+      background: radial-gradient(circle, rgba(255, 42, 133, 0.14) 0%, rgba(13, 37, 51, 0.04) 48%, transparent 72%);
+    }
+
+    /* Glassmorphism panel */
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(13, 37, 51, 0.42) 0%, rgba(6, 8, 13, 0.82) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 240, 255, 0.14);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
+    }
+
+    .glass-panel:hover {
+      border-color: rgba(0, 240, 255, 0.45);
+      box-shadow: 0 14px 40px -10px rgba(0, 240, 255, 0.16);
+      transform: translateY(-3px);
+    }
+
+    .glass-panel-magenta:hover {
+      border-color: rgba(255, 42, 133, 0.48);
+      box-shadow: 0 14px 40px -10px rgba(255, 42, 133, 0.18);
+    }
+
+    .glass-panel-gold:hover {
+      border-color: rgba(245, 183, 73, 0.48);
+      box-shadow: 0 14px 40px -10px rgba(245, 183, 73, 0.18);
+    }
+
+    /* Tech corner brackets */
+    .corner-brackets {
+      position: relative;
+    }
+    .corner-brackets::before,
+    .corner-brackets::after {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+    .corner-brackets::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid #00f0ff;
+      border-left: 2px solid #00f0ff;
+      border-top-left-radius: 0.75rem;
+    }
+    .corner-brackets::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid #ff2a85;
+      border-right: 2px solid #ff2a85;
+      border-bottom-right-radius: 0.75rem;
+    }
+
+    /* Animated scanline / data pulse */
+    @keyframes pulseLine {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(200%); }
+    }
+    .data-stream-bar {
+      position: relative;
+      overflow: hidden;
+    }
+    .data-stream-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, #00f0ff, #ff2a85, transparent);
+      animation: pulseLine 3.4s infinite linear;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #06080d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0d2533;
+      border-radius: 9999px;
+      border: 1px solid rgba(0, 240, 255, 0.25);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f0ff;
+    }
+  </style>
 </head>
+<body class="bg-obsidian text-slate-200 antialiased selection:bg-cyanv/25 selection:text-cyanv">
 
-<body class="bg-light">
+  <!-- Background Grid & Ambient Radial Glows -->
+  <div class="fixed inset-0 bg-cyber-grid bg-[size:44px_44px] pointer-events-none z-0"></div>
+  <div class="fixed -top-48 -left-48 w-[540px] h-[540px] ambient-orb-cyan rounded-full pointer-events-none z-0"></div>
+  <div class="fixed top-1/3 -right-48 w-[520px] h-[520px] ambient-orb-magenta rounded-full pointer-events-none z-0"></div>
 
-
-    <nav class="navbar navbar-expand-sm navbar-dark fixed-top futuristic-nav">
-    <div class="container-fluid">
-        <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
-            <div class="logo-container">
-                <img src="images/logo.png" alt="Logo" width="40" class="rounded logo-glow" />
-            </div>
-            <span class="brand-text">VULTRIX</span>
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY GLASSMORPHISM HEADER / NAVIGATION                           -->
+  <!-- ===================================================================== -->
+  <header id="navbar" class="sticky top-0 z-50 border-b border-cyanv/15 bg-obsidian/80 backdrop-blur-xl transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-navydeep to-obsidian border border-cyanv/40 flex items-center justify-center shadow-cyan-glow group-hover:border-cyanv transition-colors">
+            <!-- Custom Geometric Vultrix SVG Emblem -->
+            <svg class="w-6 h-6 text-cyanv" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 7L16 26L27 7H21.5L16 16.8L10.5 7H5Z" fill="url(#vultrixGrad)" />
+              <path d="M13 7L16 12.2L19 7H13Z" fill="#f5b749" />
+              <defs>
+                <linearGradient id="vultrixGrad" x1="5" y1="7" x2="27" y2="26" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#00f0ff" />
+                  <stop offset="1" stop-color="#ff2a85" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-extrabold text-xl tracking-[0.18em] text-white group-hover:text-cyanv transition-colors">
+              VULTRIX
+            </span>
+            <span class="font-mono text-[10px] tracking-[0.22em] text-cyanv/80 uppercase">
+              Infra &amp; Digital Systems
+            </span>
+          </div>
         </a>
 
-        <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
-            <span class="navbar-toggler-icon"></span>
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium">
+          <a href="#services" class="text-slate-300 hover:text-cyanv transition-colors tracking-wide">Core Services</a>
+          <a href="#architecture" class="text-slate-300 hover:text-cyanv transition-colors tracking-wide">Architecture</a>
+          <a href="#metrics" class="text-slate-300 hover:text-cyanv transition-colors tracking-wide">Why Vultrix</a>
+          <a href="#ecosystem" class="text-slate-300 hover:text-cyanv transition-colors tracking-wide">Tech Stack</a>
+          <a href="#consultation" class="text-slate-300 hover:text-cyanv transition-colors tracking-wide">Contact</a>
+        </nav>
+
+        <!-- Right Status & CTA -->
+        <div class="hidden sm:flex items-center gap-4">
+          <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-navydeep/60 border border-cyanv/20 font-mono text-xs text-slate-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>NOC: <span class="text-cyanv">99.99% SLA</span></span>
+          </div>
+          <a href="#consultation" class="px-5 py-2.5 rounded-xl font-display text-xs font-bold tracking-wider uppercase bg-gradient-to-r from-cyanv to-sky-400 text-obsidian hover:shadow-cyan-glow transition-all duration-300 active:scale-95">
+            Schedule Audit
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-navydeep/60 border border-cyanv/25 text-cyanv hover:bg-navydeep transition-colors">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
         </button>
-
-        <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav ms-auto mb-2 mb-sm-0">
-                <li class="nav-item"><a class="nav-link" href="#home">HOME</a></li>
-                <li class="nav-item"><a class="nav-link" href="#solution">SOLUTIONS</a></li>
-                <li class="nav-item"><a class="nav-link" href="#consulting">CONSULTING</a></li>
-                <li class="nav-item"><a class="nav-link" href="#training">TRAINING</a></li>
-                <li class="nav-item"><a class="nav-link" href="team.html">TEAM</a></li>
-                <li class="nav-item"><a class="nav-link" href="#contact">CONTACT</a></li>
-            </ul>
-
-           <!-- Navbar text (non-link content aligned vertically) -->
-                    <span class="navbar-text">
-                        <a href="login.html#login" class="btn btn-custom-gold btn-lg fs-5">Login</a>
-                    </span>
-                </div>
-                </a>
-            </span>
-        </div>
+      </div>
     </div>
-</nav>
 
-                   
-</div>
-    </nav>
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-cyanv/15 bg-obsidian/95 backdrop-blur-2xl px-4 pt-3 pb-6 space-y-2">
+      <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navydeep/60 hover:text-cyanv font-medium">Core Services</a>
+      <a href="#architecture" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navydeep/60 hover:text-cyanv font-medium">Enterprise Architecture</a>
+      <a href="#metrics" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navydeep/60 hover:text-cyanv font-medium">Why Vultrix</a>
+      <a href="#ecosystem" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navydeep/60 hover:text-cyanv font-medium">Tech Stack &amp; Partners</a>
+      <a href="#consultation" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-navydeep/60 hover:text-cyanv font-medium">Consultation &amp; Contact</a>
+      <div class="pt-2">
+        <a href="#consultation" class="mobile-nav-link block text-center w-full py-3 rounded-xl font-display text-xs font-bold tracking-wider uppercase bg-gradient-to-r from-cyanv to-sky-400 text-obsidian">
+          Deploy Consultation
+        </a>
+      </div>
+    </div>
+  </header>
 
+  <main id="top" class="relative z-10">
 
-    <!-- Home -->
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION: ENTERPRISE IT & DIGITAL TRANSFORMATION VALUE PROP    -->
+    <!-- ===================================================================== -->
+    <section class="relative pt-14 pb-20 lg:pt-24 lg:pb-28 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
-      <div id="home">
-  <section style="background-color:"> <div class="container" style="padding-top: 110px">
-        
-        <div class="row g-0 align-items-center justify-content-center">
-          <video autoplay muted loop playsinline style="width: 1000px; height: auto; object-fit: cover; display: block; border: 6px solid white; border-radius: 20px; box-shadow: 0px 4px 20px rgb(255, 0, 220);" class= "pulse-glow">
-            <source src="videos/huly_laser_remix.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
+          <!-- Left Column: Value Proposition & CTAs -->
+          <div class="lg:col-span-7 space-y-7">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-navydeep/80 border border-cyanv/30 text-xs font-mono text-cyanv">
+              <span class="w-2 h-2 rounded-full bg-cyanv animate-ping"></span>
+              <span>NEXT-GEN ENTERPRISE INFRASTRUCTURE // V4.2</span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.12] tracking-tight text-white">
+              Resilient <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyanv via-sky-300 to-magentav">IT Infrastructure</span> &amp; Intelligent Digital Solutions
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-300/90 max-w-2xl leading-relaxed font-normal">
+              Vultrix architects high-availability cloud ecosystems, zero-trust network security, proactive 24/7 managed IT operations, and bespoke enterprise software engineered to scale without compromise.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+              <a href="#consultation" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl font-display text-xs sm:text-sm font-bold uppercase tracking-wider bg-gradient-to-r from-cyanv to-sky-400 text-obsidian shadow-cyan-glow hover:brightness-110 transition-all">
+                <span>Request Architecture Brief</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+              <a href="#services" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl font-display text-xs sm:text-sm font-bold uppercase tracking-wider bg-navydeep/60 border border-cyanv/30 text-white hover:border-cyanv hover:bg-navydeep transition-all">
+                <span>Explore Capabilities</span>
+              </a>
+            </div>
+
+            <!-- Trust & Operational Telemetry Strip -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/90 max-w-xl">
+              <div>
+                <div class="font-display font-bold text-xl sm:text-2xl text-cyanv">99.99%</div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400 mt-0.5">Uptime Guarantee</div>
+              </div>
+              <div>
+                <div class="font-display font-bold text-xl sm:text-2xl text-goldv">&lt; 12 min</div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400 mt-0.5">Incident Response</div>
+              </div>
+              <div>
+                <div class="font-display font-bold text-xl sm:text-2xl text-magentav">Zero-Trust</div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400 mt-0.5">ISO / SOC2 Aligned</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Live Infrastructure Telemetry Bento Card -->
+          <div class="lg:col-span-5">
+            <div class="glass-panel corner-brackets rounded-2xl p-6 sm:p-7 relative overflow-hidden">
+              <!-- Card Header -->
+              <div class="flex items-center justify-between pb-4 border-b border-cyanv/15">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-magentav"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-goldv"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-cyanv"></span>
+                  <span class="font-mono text-xs text-slate-400 ml-1">VULTRIX-CORE // TELEMETRY</span>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 font-mono text-[11px] text-emerald-300">
+                  OPERATIONAL
+                </span>
+              </div>
+
+              <!-- Animated Data Stream Divider -->
+              <div class="h-[2px] w-full bg-navydeep data-stream-bar my-4 rounded-full"></div>
+
+              <!-- Topology Mini Bento Grid -->
+              <div class="grid grid-cols-2 gap-3.5 my-4">
+                <div class="rounded-xl bg-obsidian/70 border border-cyanv/15 p-3.5">
+                  <div class="font-mono text-[10px] text-slate-400 uppercase">Hybrid Cloud Fabric</div>
+                  <div class="font-display font-bold text-lg text-white mt-1">Multi-Region</div>
+                  <div class="mt-2 flex items-center gap-1.5 font-mono text-[11px] text-cyanv">
+                    <span>AWS • Azure • BareMetal</span>
+                  </div>
+                </div>
+                <div class="rounded-xl bg-obsidian/70 border border-magentav/20 p-3.5">
+                  <div class="font-mono text-[10px] text-slate-400 uppercase">Threat Mitigation</div>
+                  <div class="font-display font-bold text-lg text-white mt-1">Active WAF/EDR</div>
+                  <div class="mt-2 flex items-center gap-1.5 font-mono text-[11px] text-magentav">
+                    <span>24/7 SOC Telemetry</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Node Latency Bar Visualizer -->
+              <div class="rounded-xl bg-obsidian/80 border border-slate-800 p-4 space-y-3">
+                <div class="flex items-center justify-between font-mono text-xs">
+                  <span class="text-slate-400">BACKBONE THROUGHPUT</span>
+                  <span id="liveThroughput" class="text-cyanv font-semibold">42.8 Gbps</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-navydeep overflow-hidden">
+                  <div id="throughputBar" class="h-full bg-gradient-to-r from-cyanv via-sky-400 to-magentav rounded-full transition-all duration-700" style="width: 84%"></div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 pt-2 font-mono text-[11px]">
+                  <div class="bg-navydeep/50 rounded-lg p-2 text-center border border-cyanv/10">
+                    <div class="text-slate-400 text-[10px]">DXB-CORE</div>
+                    <div class="text-emerald-400 font-semibold">4.2 ms</div>
+                  </div>
+                  <div class="bg-navydeep/50 rounded-lg p-2 text-center border border-cyanv/10">
+                    <div class="text-slate-400 text-[10px]">FRA-EDGE</div>
+                    <div class="text-cyanv font-semibold">11.8 ms</div>
+                  </div>
+                  <div class="bg-navydeep/50 rounded-lg p-2 text-center border border-cyanv/10">
+                    <div class="text-slate-400 text-[10px]">SIN-NODE</div>
+                    <div class="text-goldv font-semibold">18.4 ms</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Quick Diagnostic Trigger -->
+              <div class="mt-5 flex items-center justify-between gap-3">
+                <span class="font-mono text-xs text-slate-400">Need custom SLA sizing?</span>
+                <button type="button" onclick="openServiceModal('infra')" class="px-3.5 py-2 rounded-lg bg-cyanv/15 border border-cyanv/40 hover:bg-cyanv hover:text-obsidian font-mono text-xs font-semibold text-cyanv transition-colors">
+                  Inspect Stack →
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. CORE SERVICES BENTO GRID (6 COMPREHENSIVE PILLARS + MODAL SPECS)   -->
+    <!-- ===================================================================== -->
+    <section id="services" class="py-20 border-t border-cyanv/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div>
+            <div class="font-mono text-xs uppercase tracking-[0.22em] text-cyanv mb-2">// 01. CAPABILITIES MATRIX</div>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-white tracking-tight">
+              Core IT Infrastructure &amp; Digital Services
+            </h2>
+          </div>
+          <p class="text-slate-400 max-w-md text-sm sm:text-base">
+            End-to-end engineering across physical data centers, cloud-native orchestration, perimeter defense, and modern web ecosystems.
+          </p>
         </div>
 
-      </div> </div>
-  </section>
-</div>
+        <!-- 6-Card Bento Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-    <!-- Solution -->
-    <div id="solution">
-
-    <section style="background-color:">
-
-        <div class="container mt-5">
+          <!-- Service 1: IT Infrastructure & Data Center -->
+          <article class="glass-panel rounded-2xl p-7 flex flex-col justify-between group">
             <div>
-                <h1 class="display-5 fw-bold text-center" style="color: #D9A426; ">Our Solutions</h1>
-                <p class="lead mt-3 text-center" style="color: #F5F5F5;">Your trusted partner in delivering innovative technology solutions.</h3>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-cyanv/10 border border-cyanv/30 flex items-center justify-center text-cyanv group-hover:scale-105 transition-transform">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+                  </svg>
+                </div>
+                <span class="font-mono text-xs text-cyanv/80 bg-cyanv/10 px-2.5 py-1 rounded-md">INFRA-01</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white mb-3 group-hover:text-cyanv transition-colors">
+                IT Infrastructure &amp; Servers
+              </h3>
+              <p class="text-slate-300/90 text-sm leading-relaxed mb-5">
+                Enterprise server deployment, structured cabling, SAN/NAS storage arrays, and fault-tolerant data center architecture built for continuous throughput.
+              </p>
+              <ul class="space-y-2 font-mono text-xs text-slate-400 mb-6">
+                <li class="flex items-center gap-2"><span class="text-cyanv">▹</span> Hyper-Converged Infrastructure (HCI)</li>
+                <li class="flex items-center gap-2"><span class="text-cyanv">▹</span> Enterprise Switching &amp; Fiber Backbone</li>
+                <li class="flex items-center gap-2"><span class="text-cyanv">▹</span> Automated Disaster Recovery &amp; Backup</li>
+              </ul>
+            </div>
+            <button type="button" onclick="openServiceModal('infra')" class="w-full py-2.5 px-4 rounded-xl bg-navydeep/70 border border-cyanv/25 hover:border-cyanv hover:bg-cyanv/15 text-cyanv font-mono text-xs font-semibold flex items-center justify-between transition-all">
+              <span>View Technical Specs</span>
+              <span>+</span>
+            </button>
+          </article>
+
+          <!-- Service 2: Cloud & Virtualization -->
+          <article class="glass-panel rounded-2xl p-7 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-400/30 flex items-center justify-center text-sky-400 group-hover:scale-105 transition-transform">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                  </svg>
+                </div>
+                <span class="font-mono text-xs text-sky-300 bg-sky-500/10 px-2.5 py-1 rounded-md">CLOUD-02</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white mb-3 group-hover:text-sky-300 transition-colors">
+                Cloud &amp; Virtualization
+              </h3>
+              <p class="text-slate-300/90 text-sm leading-relaxed mb-5">
+                Seamless hybrid-cloud migration, Kubernetes orchestration, VMware/Proxmox clusters, and FinOps cost-optimized multi-cloud workloads.
+              </p>
+              <ul class="space-y-2 font-mono text-xs text-slate-400 mb-6">
+                <li class="flex items-center gap-2"><span class="text-sky-400">▹</span> AWS, Azure &amp; Private Cloud Integration</li>
+                <li class="flex items-center gap-2"><span class="text-sky-400">▹</span> High-Availability VM &amp; Container Clusters</li>
+                <li class="flex items-center gap-2"><span class="text-sky-400">▹</span> Infrastructure-as-Code (Terraform/Ansible)</li>
+              </ul>
+            </div>
+            <button type="button" onclick="openServiceModal('cloud')" class="w-full py-2.5 px-4 rounded-xl bg-navydeep/70 border border-sky-400/25 hover:border-sky-400 hover:bg-sky-400/15 text-sky-300 font-mono text-xs font-semibold flex items-center justify-between transition-all">
+              <span>View Technical Specs</span>
+              <span>+</span>
+            </button>
+          </article>
+
+          <!-- Service 3: Network Security & Firewalls -->
+          <article class="glass-panel glass-panel-magenta rounded-2xl p-7 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-magentav/10 border border-magentav/30 flex items-center justify-center text-magentav group-hover:scale-105 transition-transform">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                </div>
+                <span class="font-mono text-xs text-magentav bg-magentav/10 px-2.5 py-1 rounded-md">SEC-03</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white mb-3 group-hover:text-magentav transition-colors">
+                Network Security &amp; Firewalls
+              </h3>
+              <p class="text-slate-300/90 text-sm leading-relaxed mb-5">
+                Zero-trust network segmentation, Next-Gen Firewall (NGFW) hardening, VPN/SD-WAN tunnels, and continuous intrusion prevention.
+              </p>
+              <ul class="space-y-2 font-mono text-xs text-slate-400 mb-6">
+                <li class="flex items-center gap-2"><span class="text-magentav">▹</span> Zero-Trust Access &amp; IAM Governance</li>
+                <li class="flex items-center gap-2"><span class="text-magentav">▹</span> FortiGate / Palo Alto NGFW Deployment</li>
+                <li class="flex items-center gap-2"><span class="text-magentav">▹</span> Vulnerability Audits &amp; Ransomware Shield</li>
+              </ul>
+            </div>
+            <button type="button" onclick="openServiceModal('security')" class="w-full py-2.5 px-4 rounded-xl bg-navydeep/70 border border-magentav/25 hover:border-magentav hover:bg-magentav/15 text-magentav font-mono text-xs font-semibold flex items-center justify-between transition-all">
+              <span>View Technical Specs</span>
+              <span>+</span>
+            </button>
+          </article>
+
+          <!-- Service 4: Managed IT Support & NOC -->
+          <article class="glass-panel glass-panel-gold rounded-2xl p-7 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-goldv/10 border border-goldv/30 flex items-center justify-center text-goldv group-hover:scale-105 transition-transform">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+                  </svg>
+                </div>
+                <span class="font-mono text-xs text-goldv bg-goldv/10 px-2.5 py-1 rounded-md">NOC-04</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white mb-3 group-hover:text-goldv transition-colors">
+                Managed IT Support &amp; SLA
+              </h3>
+              <p class="text-slate-300/90 text-sm leading-relaxed mb-5">
+                24/7 proactive monitoring, automated patch management, endpoint lifecycle administration, and dedicated L1–L3 engineering escalation.
+              </p>
+              <ul class="space-y-2 font-mono text-xs text-slate-400 mb-6">
+                <li class="flex items-center gap-2"><span class="text-goldv">▹</span> 24/7/365 Real-Time Telemetry &amp; Alerting</li>
+                <li class="flex items-center gap-2"><span class="text-goldv">▹</span> MDM / Endpoint Security &amp; Patching</li>
+                <li class="flex items-center gap-2"><span class="text-goldv">▹</span> Dedicated vCIO &amp; IT Asset Strategy</li>
+              </ul>
+            </div>
+            <button type="button" onclick="openServiceModal('managed')" class="w-full py-2.5 px-4 rounded-xl bg-navydeep/70 border border-goldv/25 hover:border-goldv hover:bg-goldv/15 text-goldv font-mono text-xs font-semibold flex items-center justify-between transition-all">
+              <span>View Technical Specs</span>
+              <span>+</span>
+            </button>
+          </article>
+
+          <!-- Service 5: Web & Digital Solutions -->
+          <article class="glass-panel rounded-2xl p-7 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-cyanv/10 border border-cyanv/30 flex items-center justify-center text-cyanv group-hover:scale-105 transition-transform">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                  </svg>
+                </div>
+                <span class="font-mono text-xs text-cyanv bg-cyanv/10 px-2.5 py-1 rounded-md">WEB-05</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white mb-3 group-hover:text-cyanv transition-colors">
+                Web &amp; Digital Solutions
+              </h3>
+              <p class="text-slate-300/90 text-sm leading-relaxed mb-5">
+                High-conversion enterprise web platforms, progressive web applications, headless CMS architectures, and edge-cached global delivery.
+              </p>
+              <ul class="space-y-2 font-mono text-xs text-slate-400 mb-6">
+                <li class="flex items-center gap-2"><span class="text-cyanv">▹</span> Next-Gen Web Portals &amp; Client Dashboards</li>
+                <li class="flex items-center gap-2"><span class="text-cyanv">▹</span> Core Web Vitals &amp; Edge CDN Optimization</li>
+                <li class="flex items-center gap-2"><span class="text-cyanv">▹</span> Enterprise UI/UX Design Systems</li>
+              </ul>
+            </div>
+            <button type="button" onclick="openServiceModal('web')" class="w-full py-2.5 px-4 rounded-xl bg-navydeep/70 border border-cyanv/25 hover:border-cyanv hover:bg-cyanv/15 text-cyanv font-mono text-xs font-semibold flex items-center justify-between transition-all">
+              <span>View Technical Specs</span>
+              <span>+</span>
+            </button>
+          </article>
+
+          <!-- Service 6: Custom Software & Automation -->
+          <article class="glass-panel glass-panel-magenta rounded-2xl p-7 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-magentav/10 border border-magentav/30 flex items-center justify-center text-magentav group-hover:scale-105 transition-transform">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                  </svg>
+                </div>
+                <span class="font-mono text-xs text-magentav bg-magentav/10 px-2.5 py-1 rounded-md">DEV-06</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white mb-3 group-hover:text-magentav transition-colors">
+                Custom Software &amp; APIs
+              </h3>
+              <p class="text-slate-300/90 text-sm leading-relaxed mb-5">
+                Bespoke business process automation, ERP/CRM API middleware, data pipelines, and AI-assisted workflow orchestration tailored to operations.
+              </p>
+              <ul class="space-y-2 font-mono text-xs text-slate-400 mb-6">
+                <li class="flex items-center gap-2"><span class="text-magentav">▹</span> Microservices &amp; REST/GraphQL Gateways</li>
+                <li class="flex items-center gap-2"><span class="text-magentav">▹</span> Workflow Automation &amp; Legacy Modernization</li>
+                <li class="flex items-center gap-2"><span class="text-magentav">▹</span> CI/CD Pipelines &amp; Automated QA Testing</li>
+              </ul>
+            </div>
+            <button type="button" onclick="openServiceModal('software')" class="w-full py-2.5 px-4 rounded-xl bg-navydeep/70 border border-magentav/25 hover:border-magentav hover:bg-magentav/15 text-magentav font-mono text-xs font-semibold flex items-center justify-between transition-all">
+              <span>View Technical Specs</span>
+              <span>+</span>
+            </button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. INTERACTIVE ENTERPRISE ARCHITECTURE & SOLUTIONS BLUEPRINT          -->
+    <!-- ===================================================================== -->
+    <section id="architecture" class="py-20 border-t border-cyanv/10 bg-navydeep/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <div class="font-mono text-xs uppercase tracking-[0.22em] text-magentav mb-2">// 02. SOLUTION BLUEPRINTS</div>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-white tracking-tight">
+            Enterprise Architecture Highlights
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-3">
+            Select an architectural layer below to inspect how Vultrix engineers end-to-end resilience, security, and digital velocity.
+          </p>
+        </div>
+
+        <!-- Interactive Architecture Tabs -->
+        <div class="flex flex-wrap justify-center gap-3 mb-10" role="tablist">
+          <button type="button" data-arch="hybrid" class="arch-tab active px-5 py-3 rounded-xl font-display text-xs font-bold uppercase tracking-wider bg-cyanv text-obsidian shadow-cyan-glow transition-all">
+            01. Hybrid Cloud Core
+          </button>
+          <button type="button" data-arch="zerotrust" class="arch-tab px-5 py-3 rounded-xl font-display text-xs font-bold uppercase tracking-wider bg-navydeep/70 border border-cyanv/25 text-slate-300 hover:border-cyanv transition-all">
+            02. Zero-Trust Perimeter
+          </button>
+          <button type="button" data-arch="digital" class="arch-tab px-5 py-3 rounded-xl font-display text-xs font-bold uppercase tracking-wider bg-navydeep/70 border border-cyanv/25 text-slate-300 hover:border-cyanv transition-all">
+            03. Digital Transformation Stack
+          </button>
+        </div>
+
+        <!-- Dynamic Architecture Display Panel -->
+        <div id="archDisplay" class="glass-panel corner-brackets rounded-2xl p-6 sm:p-10">
+          <!-- Populated dynamically via JS (with default pre-rendered state for instant load) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-cyanv/10 border border-cyanv/30 font-mono text-xs text-cyanv">
+                ARCHITECTURE LAYER // 01
+              </div>
+              <h3 id="archTitle" class="font-display font-bold text-2xl sm:text-3xl text-white">
+                Multi-Region Hybrid Cloud &amp; Virtualization Fabric
+              </h3>
+              <p id="archDesc" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                We unify on-premise bare-metal clusters with public cloud availability zones using encrypted SD-WAN interconnects, automated failover orchestration, and immutable backup snapshots.
+              </p>
+              <div id="archBullets" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+                <div class="p-3.5 rounded-xl bg-obsidian/70 border border-cyanv/15">
+                  <div class="font-mono text-xs text-cyanv font-semibold">RPO / RTO TARGETS</div>
+                  <div class="text-sm text-slate-300 mt-1">Near-zero RPO with &lt; 15-minute automated failover recovery.</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-obsidian/70 border border-cyanv/15">
+                  <div class="font-mono text-xs text-goldv font-semibold">WORKLOAD PORTABILITY</div>
+                  <div class="text-sm text-slate-300 mt-1">Containerized Kubernetes &amp; VM clusters without vendor lock-in.</div>
+                </div>
+              </div>
             </div>
 
-            <div class="services-grid" style="border-radius: 10px; background-color: rgba(27, 38, 49, 0.9); padding: 20px;">
-			
-
-               <div class="card bento-card" style="background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(37, 99, 235, 0.2), rgba(79, 70, 229, 0.2)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
-               <a class="nav-link" href="#domain">
-                <div class="icon-box bento-card p-2" style="border: 2px solid; display: inline-block; line-height: 0;">
-                        <img src="images/domain.jpg" style="width: 80px; height: auto; border-radius:5px"/>
-                    </div>
-                        <h3 style="color: white;">Domain Names</h3>
-                        <p style="color: white;">Register and manage the perfect domain name for your business with full email support.</p>
-                    </a>
-                    
+            <!-- Visual Topology Diagram Card -->
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl bg-obsidian/90 border border-cyanv/20 p-6 space-y-4">
+                <div class="flex items-center justify-between font-mono text-xs text-slate-400">
+                  <span>TOPOLOGY MAP</span>
+                  <span id="archBadge" class="text-cyanv">ACTIVE-ACTIVE</span>
                 </div>
-                
-                <div class="card bento-card" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(20, 184, 166, 0.2), rgba(6, 182, 212, 0.2)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
-                 <a class="nav-link" href="#spam">
-                     <div class="icon-box bento-card p-2" style="border: 2px solid; display: inline-block; line-height: 0;">
-                        <img src="images/spam.jpg" style="width: 80px; height: auto; border-radius:5px">
-                    </div>
-                        <h3 style="color: white;">Spam Filter</h3>
-                        <p style="color: white;">Advanced span filtering with easy search to keep all your emails safe.</p>
-                    </a>
+                <div id="archNodes" class="space-y-3">
+                  <div class="p-3.5 rounded-xl bg-navydeep/60 border border-cyanv/30 flex items-center justify-between">
+                    <span class="font-mono text-xs text-white">EDGE LOAD BALANCERS</span>
+                    <span class="font-mono text-[11px] text-emerald-400">ANYCAST BGP</span>
+                  </div>
+                  <div class="flex justify-center text-cyanv font-mono text-xs">▼ ENCRYPTED IPSEC / WIREGUARD ▼</div>
+                  <div class="p-3.5 rounded-xl bg-navydeep/60 border border-magentav/30 flex items-center justify-between">
+                    <span class="font-mono text-xs text-white">KUBERNETES &amp; HCI COMPUTE</span>
+                    <span class="font-mono text-[11px] text-magentav">AUTO-SCALING</span>
+                  </div>
+                  <div class="flex justify-center text-cyanv font-mono text-xs">▼ NVME REPLICATION ▼</div>
+                  <div class="p-3.5 rounded-xl bg-navydeep/60 border border-goldv/30 flex items-center justify-between">
+                    <span class="font-mono text-xs text-white">IMMUTABLE STORAGE VAULT</span>
+                    <span class="font-mono text-[11px] text-goldv">AES-256-GCM</span>
+                  </div>
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                    <div class="card bento-card" style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(249, 115, 22, 0.2), rgba(244, 63, 94, 0.2)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
-                     <a class="nav-link" href="#hardware">
-                         <div class="icon-box bento-card p-2" style="border: 2px solid; display: inline-block; line-height: 0;">
-                            <img src="images/hardware.jpg" style="width: 80px; height: auto; border-radius:5px">
-                        </div>
-                            <h3 style="color: white;">Hardware</h3>
-                            <p style="color: white;">Analysis of your needs and delivery of turnkey hardware for optimal perfirmance.</p>
-                        </a>
-                    </div>
+    <!-- ===================================================================== -->
+    <!-- 5. WHY CHOOSE VULTRIX // METRICS & ADVANTAGES BENTO GRID              -->
+    <!-- ===================================================================== -->
+    <section id="metrics" class="py-20 border-t border-cyanv/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div>
+            <div class="font-mono text-xs uppercase tracking-[0.22em] text-goldv mb-2">// 03. PERFORMANCE BENCHMARKS</div>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-white tracking-tight">
+              Why Enterprises Choose Vultrix
+            </h2>
+          </div>
+          <p class="text-slate-400 max-w-md text-sm sm:text-base">
+            Precision engineering backed by measurable service-level agreements, transparent telemetry, and senior systems architects.
+          </p>
+        </div>
 
-                <div class="card bento-card" style="background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(217, 70, 239, 0.2), rgba(236, 72, 153, 0.2)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
-                <a class="nav-link" href="#security">
-                     <div class="icon-box bento-card p-2" style="border: 2px solid; display: inline-block; line-height: 0;">
-                        <img src="images/security.jpg" style="width: 80px; height: auto; border-radius:5px"/>
-                    </div>
-                        <h3 style="color: white;">Security</h3>
-                        <p style="color: white;">Full security audits and implementation of two-factor authentication.</p>
-                    </a>
-                </div>
+        <!-- Bento Grid Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <!-- Large Feature Bento Tile -->
+          <div class="md:col-span-7 glass-panel rounded-2xl p-8 flex flex-col justify-between relative overflow-hidden">
+            <div class="space-y-4 max-w-xl">
+              <span class="inline-block px-3 py-1 rounded-md bg-cyanv/15 border border-cyanv/30 font-mono text-xs text-cyanv">
+                PROACTIVE NOC &amp; SOC OPERATIONS
+              </span>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-white">
+                Predictive Infrastructure Telemetry Before Bottlenecks Occur
+              </h3>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Instead of reactive break-fix ticket queues, Vultrix deploys continuous packet inspection, automated anomaly detection, and self-healing runbooks across your servers, firewalls, and web applications.
+              </p>
+            </div>
+            <div class="grid grid-cols-3 gap-4 pt-8 mt-8 border-t border-cyanv/15">
+              <div>
+                <div class="font-display font-extrabold text-2xl sm:text-3xl text-cyanv">24/7</div>
+                <div class="font-mono text-xs text-slate-400 mt-1">Engineering Coverage</div>
+              </div>
+              <div>
+                <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">40%</div>
+                <div class="font-mono text-xs text-slate-400 mt-1">Avg. Cloud TCO Reduction</div>
+              </div>
+              <div>
+                <div class="font-display font-extrabold text-2xl sm:text-3xl text-goldv">100%</div>
+                <div class="font-mono text-xs text-slate-400 mt-1">Documented Runbooks</div>
+              </div>
+            </div>
+          </div>
 
-            <div class="card bento-card" style="background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(217, 70, 239, 0.2), rgba(236, 72, 153, 0.2)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
-             <a class="nav-link" href="#proactive">
-                 <div class="icon-box bento-card p-2" style="border: 2px solid; display: inline-block; line-height: 0;">
-                    <img src="images/proactive.jpg" style="width: 80px; height: auto; border-radius:5px"/>
-                </div>
-                    <h3 style="color: white;">Proactive Management</h3>
-                    <p style="color: white;">Identify and solve problems before they impact your business.</p>
-                </a>
+          <!-- Right Stacked Bento Tiles -->
+          <div class="md:col-span-5 grid grid-cols-1 gap-6">
+            <div class="glass-panel glass-panel-magenta rounded-2xl p-7">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono text-xs text-magentav uppercase tracking-wider">Security-First DNA</span>
+                <span class="font-display font-bold text-xl text-magentav">ZERO-TRUST</span>
+              </div>
+              <h4 class="font-display font-bold text-lg text-white mb-2">
+                Hardened by Default at Every Layer
+              </h4>
+              <p class="text-slate-300/90 text-sm leading-relaxed">
+                From hardware firmware validation and VLAN micro-segmentation to TLS 1.3 encryption and SOC2/ISO-27001 compliance readiness.
+              </p>
             </div>
 
-                        <div class="card bento-card" style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(249, 115, 22, 0.2), rgba(244, 63, 94, 0.2)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
-            <a class="nav-link" href="#apple">
-                <div class="icon-box bento-card p-2" style="border: 2px solid; display: inline-block; line-height: 0;">
-                    <img src="images/apple.jpg" style="width: 80px; height: auto; border-radius:5px"/>
+            <div class="glass-panel glass-panel-gold rounded-2xl p-7">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono text-xs text-goldv uppercase tracking-wider">Unified Partner</span>
+                <span class="font-display font-bold text-xl text-goldv">FULL-STACK</span>
+              </div>
+              <h4 class="font-display font-bold text-lg text-white mb-2">
+                One Partner From Rack Hardware to Front-End UX
+              </h4>
+              <p class="text-slate-300/90 text-sm leading-relaxed">
+                Eliminate finger-pointing between infrastructure vendors and software agencies. Vultrix owns the entire stack end-to-end.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. CLIENT SECTORS & ENTERPRISE TECH STACK ECOSYSTEM                   -->
+    <!-- ===================================================================== -->
+    <section id="ecosystem" class="py-16 border-t border-cyanv/10 bg-navydeep/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <div class="font-mono text-xs uppercase tracking-[0.22em] text-cyanv mb-2">// 04. CERTIFIED ECOSYSTEM</div>
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-white">
+            Enterprise Technology Stack &amp; Infrastructure Partners
+          </h2>
+        </div>
+
+        <!-- Tech Stack Badges Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div class="glass-panel rounded-xl p-4 text-center">
+            <div class="font-display font-bold text-sm text-white tracking-wider">AWS / AZURE</div>
+            <div class="font-mono text-[10px] text-cyanv mt-1">CLOUD INFRA</div>
+          </div>
+          <div class="glass-panel rounded-xl p-4 text-center">
+            <div class="font-display font-bold text-sm text-white tracking-wider">CISCO / FORTINET</div>
+            <div class="font-mono text-[10px] text-magentav mt-1">NET &amp; NGFW</div>
+          </div>
+          <div class="glass-panel rounded-xl p-4 text-center">
+            <div class="font-display font-bold text-sm text-white tracking-wider">VMWARE / K8S</div>
+            <div class="font-mono text-[10px] text-sky-400 mt-1">VIRTUALIZATION</div>
+          </div>
+          <div class="glass-panel rounded-xl p-4 text-center">
+            <div class="font-display font-bold text-sm text-white tracking-wider">LINUX / WINDOWS</div>
+            <div class="font-mono text-[10px] text-goldv mt-1">SERVER OS</div>
+          </div>
+          <div class="glass-panel rounded-xl p-4 text-center">
+            <div class="font-display font-bold text-sm text-white tracking-wider">CLOUDFLARE</div>
+            <div class="font-mono text-[10px] text-cyanv mt-1">EDGE &amp; WAF</div>
+          </div>
+          <div class="glass-panel rounded-xl p-4 text-center">
+            <div class="font-display font-bold text-sm text-white tracking-wider">REACT / NODE / PY</div>
+            <div class="font-mono text-[10px] text-magentav mt-1">DIGITAL APPS</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. CONSULTATION & CONTACT CTA SECTION                                 -->
+    <!-- ===================================================================== -->
+    <section id="consultation" class="py-20 border-t border-cyanv/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-panel corner-brackets rounded-3xl p-6 sm:p-10 lg:p-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+            <!-- Left Column: Direct Engineering Contact Info -->
+            <div class="lg:col-span-5 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-magentav/15 border border-magentav/30 font-mono text-xs text-magentav">
+                // 05. INITIATE DEPLOYMENT
+              </div>
+              <h2 class="font-display font-bold text-2xl sm:text-4xl text-white leading-tight">
+                Ready to Modernize Your IT Infrastructure?
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Connect directly with a Vultrix solutions architect for a comprehensive infrastructure audit, cloud migration roadmap, or custom digital platform proposal.
+              </p>
+
+              <div class="space-y-4 pt-2">
+                <div class="flex items-start gap-3.5 p-4 rounded-xl bg-obsidian/70 border border-cyanv/15">
+                  <div class="w-9 h-9 rounded-lg bg-cyanv/15 flex items-center justify-center text-cyanv shrink-0 mt-0.5">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="font-mono text-xs text-slate-400 uppercase">Solutions Desk</div>
+                    <div class="text-white font-medium text-sm sm:text-base mt-0.5">solutions@vultrix-infra.io</div>
+                  </div>
                 </div>
-                    <h3 style="color: white;">Apple Support</h3>
-                    <p style="color: white;">Advanced spam filtering with easy search to keep all your emails safe.</p>
-                </a>
+
+                <div class="flex items-start gap-3.5 p-4 rounded-xl bg-obsidian/70 border border-cyanv/15">
+                  <div class="w-9 h-9 rounded-lg bg-goldv/15 flex items-center justify-center text-goldv shrink-0 mt-0.5">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="font-mono text-xs text-slate-400 uppercase">24/7 NOC &amp; Rapid Response</div>
+                    <div class="text-white font-medium text-sm sm:text-base mt-0.5">Global Remote &amp; On-Site Enterprise Dispatch</div>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div class="card bento-card" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(20, 184, 166, 0.2), rgba(6, 182, 212, 0.2)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
-             <a class="nav-link" href="#consulting">
-                 <div class="icon-box bento-card p-2" style="border: 2px solid; display: inline-block; line-height: 0;">
-                    <img src="images/advice.jpg" style="width: 80px; height: auto; border-radius:5px">
+            <!-- Right Column: Interactive Consultation Form -->
+            <div class="lg:col-span-7">
+              <form id="consultationForm" class="rounded-2xl bg-obsidian/80 border border-cyanv/20 p-6 sm:p-8 space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="fullName" class="block font-mono text-xs uppercase text-slate-400 mb-2">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" required placeholder="Alex Mercer"
+                      class="w-full px-4 py-3 rounded-xl bg-navydeep/50 border border-slate-700 focus:border-cyanv focus:outline-none text-white placeholder-slate-500 text-sm transition-colors" />
+                  </div>
+                  <div>
+                    <label for="workEmail" class="block font-mono text-xs uppercase text-slate-400 mb-2">Work Email *</label>
+                    <input type="email" id="workEmail" name="workEmail" required placeholder="alex@enterprise.com"
+                      class="w-full px-4 py-3 rounded-xl bg-navydeep/50 border border-slate-700 focus:border-cyanv focus:outline-none text-white placeholder-slate-500 text-sm transition-colors" />
+                  </div>
                 </div>
-                    <h3 style="color: white;">Advice</h3>
-                    <p style="color: white;">Expert advice on cloud transition, IT infastructure and security audits.</p>
-                </a>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="company" class="block font-mono text-xs uppercase text-slate-400 mb-2">Organization</label>
+                    <input type="text" id="company" name="company" placeholder="Apex Global Systems"
+                      class="w-full px-4 py-3 rounded-xl bg-navydeep/50 border border-slate-700 focus:border-cyanv focus:outline-none text-white placeholder-slate-500 text-sm transition-colors" />
+                  </div>
+                  <div>
+                    <label for="serviceFocus" class="block font-mono text-xs uppercase text-slate-400 mb-2">Primary Solution Area</label>
+                    <select id="serviceFocus" name="serviceFocus"
+                      class="w-full px-4 py-3 rounded-xl bg-navydeep/80 border border-slate-700 focus:border-cyanv focus:outline-none text-white text-sm transition-colors">
+                      <option value="IT Infrastructure & Servers">IT Infrastructure &amp; Servers</option>
+                      <option value="Cloud & Virtualization">Cloud &amp; Virtualization</option>
+                      <option value="Network Security & Firewalls">Network Security &amp; Firewalls</option>
+                      <option value="Managed IT Support (24/7 SLA)">Managed IT Support (24/7 SLA)</option>
+                      <option value="Web & Digital Solutions">Web &amp; Digital Solutions</option>
+                      <option value="Custom Software & APIs">Custom Software &amp; APIs</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="projectScope" class="block font-mono text-xs uppercase text-slate-400 mb-2">Infrastructure / Project Requirements *</label>
+                  <textarea id="projectScope" name="projectScope" rows="4" required placeholder="Describe your current environment, user scale, security compliance goals, or digital product requirements..."
+                    class="w-full px-4 py-3 rounded-xl bg-navydeep/50 border border-slate-700 focus:border-cyanv focus:outline-none text-white placeholder-slate-500 text-sm transition-colors"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-4 px-6 rounded-xl font-display text-xs sm:text-sm font-bold uppercase tracking-wider bg-gradient-to-r from-cyanv via-sky-400 to-magentav text-obsidian shadow-cyan-glow hover:brightness-110 transition-all active:scale-[0.99]">
+                  Transmit Consultation Request
+                </button>
+
+                <!-- Inline Confirmation Message Box (No alert()) -->
+                <div id="formFeedback" class="hidden rounded-xl p-4 bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 font-mono text-xs leading-relaxed">
+                </div>
+              </form>
             </div>
 
-                <div class="card bento-card" style="background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(37, 99, 235, 0.2), rgba(79, 70, 229, 0.2)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
-                <a class="nav-link" href="#software">
-                     <div class="icon-box bento-card p-2" style="border: 2px solid; display: inline-block; line-height: 0;">
-                        <img src="images/software.jpg" style="width: 80px; height: auto; border-radius:5px" >
-                    </div>
-                        <h3 style="color: white;">Software Development</h3>
-                        <p style="color: white;">Custom software for PC, Mac, Android and iPhone to optimize your workflow.</p>
-                    </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 8. ENTERPRISE FOOTER                                                  -->
+  <!-- ===================================================================== -->
+  <footer class="relative z-10 border-t border-cyanv/15 bg-obsidian/95 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800/80">
+        <!-- Brand Column -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-navydeep border border-cyanv/40 flex items-center justify-center">
+              <span class="font-display font-black text-cyanv text-base">V</span>
+            </div>
+            <span class="font-display font-extrabold text-lg tracking-[0.18em] text-white">VULTRIX</span>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Mission-critical IT infrastructure, cybersecurity hardening, and high-velocity digital solutions for modern enterprises.
+          </p>
+        </div>
+
+        <!-- Infrastructure Links -->
+        <div>
+          <h4 class="font-display font-bold text-xs uppercase tracking-wider text-white mb-4">Infrastructure</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><a href="#services" class="hover:text-cyanv transition-colors">Data Center &amp; Servers</a></li>
+            <li><a href="#services" class="hover:text-cyanv transition-colors">Hybrid Cloud Architecture</a></li>
+            <li><a href="#services" class="hover:text-cyanv transition-colors">Zero-Trust &amp; Firewalls</a></li>
+            <li><a href="#services" class="hover:text-cyanv transition-colors">24/7 Managed NOC</a></li>
+          </ul>
+        </div>
+
+        <!-- Digital Solutions Links -->
+        <div>
+          <h4 class="font-display font-bold text-xs uppercase tracking-wider text-white mb-4">Digital Solutions</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><a href="#services" class="hover:text-cyanv transition-colors">Enterprise Web Platforms</a></li>
+            <li><a href="#services" class="hover:text-cyanv transition-colors">Custom API &amp; Software</a></li>
+            <li><a href="#architecture" class="hover:text-cyanv transition-colors">System Blueprints</a></li>
+            <li><a href="#consultation" class="hover:text-cyanv transition-colors">Technical Audit</a></li>
+          </ul>
+        </div>
+
+        <!-- Status & Compliance -->
+        <div>
+          <h4 class="font-display font-bold text-xs uppercase tracking-wider text-white mb-4">System Status</h4>
+          <div class="p-4 rounded-xl bg-navydeep/40 border border-cyanv/15 space-y-2 font-mono text-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400">Core Backbone</span>
+              <span class="text-emerald-400">● Online</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400">SOC Threat Feed</span>
+              <span class="text-cyanv">● Active</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400">SLA Compliance</span>
+              <span class="text-goldv">99.99%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
+        <div>&copy; 2026 VULTRIX IT Infrastructure &amp; Digital Solutions. All Rights Reserved.</div>
+        <div class="flex items-center gap-6">
+          <a href="#top" class="hover:text-cyanv transition-colors">Privacy Policy</a>
+          <a href="#top" class="hover:text-cyanv transition-colors">SLA Terms</a>
+          <a href="#top" class="hover:text-cyanv transition-colors">Security Disclosure</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SERVICE TECHNICAL SPECIFICATION MODAL                                 -->
+  <!-- ===================================================================== -->
+  <div id="serviceModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/85 backdrop-blur-lg">
+    <div class="glass-panel corner-brackets rounded-2xl max-w-2xl w-full p-6 sm:p-8 relative shadow-2xl border-cyanv/40">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-cyanv/15">
+        <div>
+          <span id="modalTag" class="font-mono text-xs text-cyanv uppercase tracking-widest">SPECIFICATION SHEET</span>
+          <h3 id="modalTitle" class="font-display font-bold text-xl sm:text-2xl text-white mt-1">Service Title</h3>
+        </div>
+        <button type="button" onclick="closeServiceModal()" aria-label="Close Modal" class="p-2 rounded-lg bg-navydeep/80 border border-slate-700 text-slate-300 hover:text-white hover:border-cyanv transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="py-5 space-y-5">
+        <p id="modalSummary" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+
+        <div class="rounded-xl bg-obsidian/80 border border-cyanv/15 p-4">
+          <div class="font-mono text-xs text-goldv uppercase mb-3">Included Engineering Deliverables</div>
+          <ul id="modalDeliverables" class="space-y-2 text-sm text-slate-200 font-mono"></ul>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 font-mono text-xs">
+          <div class="p-3 rounded-xl bg-navydeep/50 border border-cyanv/15">
+            <span class="text-slate-400 block">DEPLOYMENT MODEL</span>
+            <span id="modalDeployment" class="text-cyanv font-semibold mt-1 block">On-Prem / Hybrid / Cloud</span>
+          </div>
+          <div class="p-3 rounded-xl bg-navydeep/50 border border-magentav/15">
+            <span class="text-slate-400 block">TARGET SLA TIER</span>
+            <span id="modalSla" class="text-magentav font-semibold mt-1 block">99.99% Enterprise</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-cyanv/15 flex flex-col sm:flex-row items-center justify-end gap-3">
+        <button type="button" onclick="closeServiceModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:text-white font-mono text-xs">
+          Close
+        </button>
+        <a id="modalCta" href="#consultation" onclick="selectServiceAndClose()" class="w-full sm:w-auto text-center px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyanv to-sky-400 text-obsidian font-display text-xs font-bold uppercase tracking-wider">
+          Request Proposal for This Stack
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE JAVASCRIPT LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      menuIconOpen.classList.toggle('hidden', isHidden);
+      menuIconClose.classList.toggle('hidden', !isHidden);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // 2. Subtle Live Telemetry Simulation in Hero Card
+    const liveThroughput = document.getElementById('liveThroughput');
+    const throughputBar = document.getElementById('throughputBar');
+    setInterval(() => {
+      if (!liveThroughput || !throughputBar) return;
+      const val = (41.2 + Math.random() * 4.6).toFixed(1);
+      const pct = Math.min(95, Math.max(76, Math.round((parseFloat(val) / 50) * 100)));
+      liveThroughput.textContent = `${val} Gbps`;
+      throughputBar.style.width = `${pct}%`;
+    }, 2800);
+
+    // 3. Interactive Enterprise Architecture Tabs
+    const archData = {
+      hybrid: {
+        layer: 'ARCHITECTURE LAYER // 01',
+        title: 'Multi-Region Hybrid Cloud & Virtualization Fabric',
+        desc: 'We unify on-premise bare-metal clusters with public cloud availability zones using encrypted SD-WAN interconnects, automated failover orchestration, and immutable backup snapshots.',
+        bullets: [
+          { label: 'RPO / RTO TARGETS', text: 'Near-zero RPO with < 15-minute automated failover recovery.', color: 'text-cyanv' },
+          { label: 'WORKLOAD PORTABILITY', text: 'Containerized Kubernetes & VM clusters without vendor lock-in.', color: 'text-goldv' },
+        ],
+        badge: 'ACTIVE-ACTIVE',
+        nodes: [
+          { name: 'EDGE LOAD BALANCERS', tag: 'ANYCAST BGP', border: 'border-cyanv/30', tagColor: 'text-emerald-400' },
+          { name: 'KUBERNETES & HCI COMPUTE', tag: 'AUTO-SCALING', border: 'border-magentav/30', tagColor: 'text-magentav' },
+          { name: 'IMMUTABLE STORAGE VAULT', tag: 'AES-256-GCM', border: 'border-goldv/30', tagColor: 'text-goldv' },
+        ],
+      },
+      zerotrust: {
+        layer: 'ARCHITECTURE LAYER // 02',
+        title: 'Zero-Trust Network Security & Micro-Segmentation',
+        desc: 'Every user, device, and microservice is continuously verified before session authorization. Deep packet inspection and Next-Gen Firewalls isolate lateral movement across your enterprise.',
+        bullets: [
+          { label: 'IDENTITY & ACCESS (IAM)', text: 'Hardware MFA, SSO federation, and least-privilege RBAC policies.', color: 'text-magentav' },
+          { label: 'PERIMETER & EDR DEFENSE', text: '24/7 automated threat containment and encrypted SASE tunnels.', color: 'text-cyanv' },
+        ],
+        badge: 'ZERO-TRUST ENFORCED',
+        nodes: [
+          { name: 'SASE & NGFW GATEWAY', tag: 'DEEP PACKET TLS', border: 'border-magentav/30', tagColor: 'text-magentav' },
+          { name: 'IDENTITY POLICY ENGINE', tag: 'SSO + MFA + RBAC', border: 'border-cyanv/30', tagColor: 'text-cyanv' },
+          { name: 'VLAN MICRO-SEGMENTS', tag: 'ISOLATED ZONES', border: 'border-goldv/30', tagColor: 'text-goldv' },
+        ],
+      },
+      digital: {
+        layer: 'ARCHITECTURE LAYER // 03',
+        title: 'Cloud-Native Web & Digital Transformation Stack',
+        desc: 'Modernize customer portals and internal ERP workflows with sub-second edge rendering, resilient REST/GraphQL API gateways, and automated CI/CD deployment pipelines.',
+        bullets: [
+          { label: 'GLOBAL EDGE DELIVERY', text: 'Sub-50ms TTFB worldwide with automated DDoS mitigation.', color: 'text-goldv' },
+          { label: 'API & DATA INTEGRATION', text: 'Real-time synchronization across CRM, ERP, and analytics lakes.', color: 'text-cyanv' },
+        ],
+        badge: 'CI/CD AUTOMATED',
+        nodes: [
+          { name: 'GLOBAL EDGE CDN & WAF', tag: '< 35ms LATENCY', border: 'border-cyanv/30', tagColor: 'text-emerald-400' },
+          { name: 'API MESH & MICROSERVICES', tag: 'GRAPHQL / REST', border: 'border-goldv/30', tagColor: 'text-goldv' },
+          { name: 'DISTRIBUTED SQL & CACHE', tag: 'MULTI-AZ CLUSTER', border: 'border-magentav/30', tagColor: 'text-magentav' },
+        ],
+      },
+    };
+
+    const archTabs = document.querySelectorAll('.arch-tab');
+    const archDisplay = document.getElementById('archDisplay');
+
+    archTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-arch');
+        const item = archData[key];
+        if (!item) return;
+
+        // Update active button styles
+        archTabs.forEach((t) => {
+          t.classList.remove('bg-cyanv', 'text-obsidian', 'shadow-cyan-glow');
+          t.classList.add('bg-navydeep/70', 'border', 'border-cyanv/25', 'text-slate-300');
+        });
+        tab.classList.remove('bg-navydeep/70', 'border', 'border-cyanv/25', 'text-slate-300');
+        tab.classList.add('bg-cyanv', 'text-obsidian', 'shadow-cyan-glow');
+
+        // Render updated architecture content
+        archDisplay.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-cyanv/10 border border-cyanv/30 font-mono text-xs text-cyanv">
+                ${item.layer}
+              </div>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-white">
+                ${item.title}
+              </h3>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                ${item.desc}
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+                ${item.bullets
+                  .map(
+                    (b) => `
+                  <div class="p-3.5 rounded-xl bg-obsidian/70 border border-cyanv/15">
+                    <div class="font-mono text-xs ${b.color} font-semibold">${b.label}</div>
+                    <div class="text-sm text-slate-300 mt-1">${b.text}</div>
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl bg-obsidian/90 border border-cyanv/20 p-6 space-y-4">
+                <div class="flex items-center justify-between font-mono text-xs text-slate-400">
+                  <span>TOPOLOGY MAP</span>
+                  <span class="text-cyanv">${item.badge}</span>
                 </div>
-
-                    <div class="card bento-card" style="background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(37, 99, 235, 0.2), rgba(79, 70, 229, 0.2)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
-                     <a class="nav-link" href="#data">
-                         <div class="icon-box bento-card p-2" style="border: 2px solid; display: inline-block; line-height: 0;">
-                            <img src="images/data.jpg" style="width: 80px; height: auto; border-radius:5px" >
-                        </div>
-                            <h3 style="color: white;";">Data Recovery</h3>
-                            <p style="color: white;">Professional data recovery services for all types of storage media.</p>
-                        </a>
+                <div class="space-y-3">
+                  ${item.nodes
+                    .map(
+                      (n, idx) => `
+                    <div class="p-3.5 rounded-xl bg-navydeep/60 border ${n.border} flex items-center justify-between">
+                      <span class="font-mono text-xs text-white">${n.name}</span>
+                      <span class="font-mono text-[11px] ${n.tagColor}">${n.tag}</span>
                     </div>
-
-                        <div class="card bento-card" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(20, 184, 166, 0.2), rgba(6, 182, 212, 0.2)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
-                         <a class="nav-link" href="#virtual">
-                             <div class="icon-box bento-card p-2" style="border: 2px solid; display: inline-block; line-height: 0;">
-                                <img src="images/vps.jpg" style="width: 80px; height: auto; border-radius:5px" >
-                            </div>
-                                <h3 style="color: white;">Virtual Private System</h3>
-                                <p style="color: white;">VPS solutions in our data center for maximum reliability.</p>
-                            </a>
-                        </div>
-
-                            <div class="card bento-card" style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(249, 115, 22, 0.2), rgba(244, 63, 94, 0.2)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
-                            <a class="nav-link" href="#training">
-                                 <div class="icon-box bento-card p-2" style="border: 2px solid; display: inline-block; line-height: 0;">
-                                    <img src="images/training.jpg" style="width: 80px; height: auto; border-radius:5px" >
-                                </div>
-                                    <h3 style="color: white;">Training</h3>
-                                    <p style="color: white;">Microsoft 365 training and cybersecurity courses for your team.</p>
-                                </a>
-                            </div>
-                            
-                               <div class="card bento-card" style="background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(217, 70, 239, 0.2), rgba(236, 72, 153, 0.2)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
-                                <a class="nav-link" href="#email">
-                                     <div class="icon-box bento-card p-2" style="border: 2px solid; display: inline-block; line-height: 0;">
-                                        <img src="images/email.jpg" style="width: 80px; height: auto; border-radius:5px" >
-                                    </div>                                    
-                                        <h3 style="color: white;">Email Signature</h3>
-                                        <p style="color: white;">Centrally managed email signatures for consistent business communications</p>
-                                    </a>
-                                </div>
-
-                                     <div class="card bento-card" style="background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(217, 70, 239, 0.2), rgba(236, 72, 153, 0.2)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
-                                    <a class="nav-link" href="#backup">
-                                         <div class="icon-box bento-card p-2" style="border: 2px solid; display: inline-block; line-height: 0;">
-                                            <img src="images/backup.jpg" style="width: 80px; height: auto; border-radius:5px" >
-                                        </div>
-                                            <h3 style="color: white;">Backup</h3>
-                                            <p style="color: white;">Encrypted cloud backup solutions in our Luxembourg data center.</p>
-                                        </a>
-                                    </div>
-
-                               
-
-                                 <div class="card bento-card" style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(249, 115, 22, 0.2), rgba(244, 63, 94, 0.2)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
-                                <a class="nav-link" href="team.html">
-                                         <div class="icon-box bento-card p-2" style="border: 2px solid; display: inline-block; line-height: 0;">
-                                            <img src="images/team.png" style="width: 80px; height: auto; border-radius:5px" >
-                                        </div>
-                                            <h3 style="color: white;">Our Team</h3>
-                                            <p style="color: white;"></p>
-                                        </a>
-                                    </div>
-
-                                
-
-                                  <div class="card bento-card" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(20, 184, 166, 0.2), rgba(6, 182, 212, 0.2)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
-                                  <a class="nav-link" href="login.html">
-                                         <div class="icon-box bento-card p-2" style="border: 2px solid; display: inline-block; line-height: 0;">
-                                            <img src="images/login.png" style="width: 80px; height: auto; border-radius:5px" >
-                                        </div>
-                                            <h3 style="color: white;">Login</h3>
-                                            <p style="color: white;"></p>
-                                        </a>
-                                    </div>
-
-                                
-
-                                 <div class="card bento-card" style="background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(37, 99, 235, 0.2), rgba(79, 70, 229, 0.2)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
-                                 <a class="nav-link" href="contact.html">
-                                         <div class="icon-box bento-card p-2" style="border: 2px solid; display: inline-block; line-height: 0;">
-                                            <img src="images/solution.png" style="width: 80px; height: auto; border-radius:5px" >
-                                        </div>
-                                            <h3 style="color: white;">Solutions</h3>
-                                            <p style="color: white;"></p>
-                                        </a>
-                                    </div>
-
-                                </div>
-
-
-
-
-                                <br><br>
-                                </div>
-
-
-                                </section>
-                                <div id="domain">
-
-                                    <!-- Domain Registration -->
-
-                                    <section style="background-color:">
-                                        <div class="container">
-
-                                            <div>
-                                                <h1 class="display-5 fw-bold text-center" style="color: #D9A426; ">Domain Names</h1>
-                                                
-
-                                            <div class="" style="background-color: rgba(27, 38, 49, 0.9);">
-                                                <div class="container" style="padding-top: ">
-                                                    <div class="row align-items-center card">
-                                                        <div class="row align-items-center">
-                                                            <div class="col-md-6 text-center text-md-start">
-
-                                                            <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                                                            <img src="images/domain.jpg" style="width: 40px; height: auto; border-radius:5px" />
-                                                            </div>
-                                                                
-                                                                <h2 fw-bold" style="color: #1B2631;">A new product? Register a domain name in advance.</h2>
-                                                                <p>
-                                                                   Nothing is as good as the right domain name, and a domain name doesn't have to cost much. We help you choose the right name and keep it ready to receive email or activate a website on.
-                                                                </p>
-                                                                <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                                                                <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                                                            </div>
-                                                            <div class="col-md-6 text-center text-center text-md-end">
-                                                                <img class="img-fluid p-3" src="images/domainname.png" style="border-radius:30px"/>
-                                                            </div>
-
-                                                        </div>
-                                                    </div>
-
-                                                </div>
-                                            </div>
-
-                                    </section>
-
-
-                                    <!-- Proactive Management -->
-                                    <div id="proactive">
-
-                                        <section style="background-color:">
-                                            <div class="container mt-5">
-                                                <div>
-                                                    <h1 class="display-5 fw-bold text-center" style="color: #D9A426">Proactive Management</h1>
-
-                                                    <div class="services-grid" style="border-radius: 10px; background-color: rgba(27, 38, 49, 0.9);;">
-                                                        <div class="card-large">
-                                                           <img src="images/proactive.png" class="img-fluid p-3" style="border-radius:30px"/> 
-                                                        </div>
-
-                                                        <div class="card">
-                                                            <div class="bento-card icon-box p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                                                                <img src="images/proactive.jpg" style="width: 40px; height: auto; border-radius:5px" >
-                                                            </div>
-                                                            <h2 style="color: #1B2631;">Out of control of IT costs?</h2>
-                                                            <p>Sign up for one of our “All-in” contracts and know exactly where you stand, without unpleasant surprises. </p>
-                                                            <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                                                            <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                                                        </div>
-
-                                                        <div class="card">
-                                                            <div class="bento-card icon-box p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                                                                <img src="images/proactive.jpg" style="width: 40px; height: auto; border-radius:5px" >
-                                                            </div>
-                                                            <h2 style="color: #1B2631;">Do you know how much each computer is used and by whom?</h2>
-                                                            <p>
-                                                                Through our monitoring system, we also know which computers are used most actively and by which user. This way, you also know when it is best to update a server or when your remote workers are most reachable. 
-                                                            </p>
-                                                            <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                                                            <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                                                        </div>
-
-                                                    </div>
-                                                    <br><br>
-                                                </div>
-
-                                        </section>
-
-
-                                        <!-- Software Development -->
-                                        <div id="software">
-
-                                            <section style="background-color:">
-                                                <div class="container">
-
-                                                    <div>
-                                                        <h1 class="display-5 fw-bold text-center" style="color: #D9A426; ">Software Development</h1>
-                                                        
-
-                                                    <div class="" style="background-color: rgba(27, 38, 49, 0.9); ">
-                                                        <div class="container" style="padding-top: ">
-                                                            <div class="row align-items-center card">
-                                                                <div class="row align-items-center">
-                                                                    <div class="col-md-6 text-center text-md-start">
-                                                                         <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                                                                            <img src="images/software.jpg" style="width: 40px; height: auto; border-radius:5px"/>
-
-                                                                        </div>
-                                                                        <h2 fw-bold" style="color: #1B2631;">Do you lose a lot of time due to a lack of the right software?</h2>
-                                                                        <p>
-                                                                            Perhaps you already use software to manage your orders, but lack proper follow-up for your sales or good control over your production process? Vultrix can help you with this by integrating with your existing system and translating those company-specific working methods into efficient software. This is possible with software for PC and Mac, as well as apps for Android and iPhone. The prices of some upgrades might surprise you.
-                                                                        </p>
-                                                                        <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                                                                        <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                                                                    </div>
-                                                                    <div class="col-md-6 text-center text-center text-md-end">
-                                                                        <img src="images/software-development.png" class="img-fluid p-3" style="border-radius:30px"/>
-                                                                    </div>
-
-
-                                                                </div>
-                                                            </div>
-
-                                                        </div>
-                                                    </div>
-
-                                            </section>
-
-                                            <section>
-
-                                                <div class="container mt-5">
-                                                    <div class="" style="background-color: rgba(27, 38, 49, 0.9); ">
-                                                        <div class="container" style="padding-top:">
-                                                            <div class="row align-items-center card">
-                                                                <div class="row align-items-center">
-                                                                    <div class="col-md-6 text-center text-md-start">
-                                                                         <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                                                                            <img src="images/software.jpg" style="width: 40px; height: auto; border-radius:5px"/>
-
-                                                                        </div>
-                                                                        <h2 fw-bold" style="color: #1B2631;">Do you want better control over your production process?</h2>
-                                                                        <p>
-                                                                            A production environment is no stranger to us, and neither are the needs associated with it. Take a few steps with custom-made software, and productivity and visibility will skyrocket.
-                                                                        </p>
-                                                                        <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                                                                        <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                                                                    </div>
-                                                                    <div class="col-md-6 text-center text-center text-md-end">
-                                                                        <img src="images/software-development-mobile-application-desktop-application-web-development.png" class="img-fluid p-3" style="border-radius:30px"/>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-
-
-
-                                            </section>
-
-	<!-- Security -->
-	<div id="security">
-
-     <section style="background-color:">
-
-         <div class="container mt-5">
-             <div>
-                 <h1 class="display-5 fw-bold text-center" style="color: #D9A426; ">Security</h1>
-                 
-
-             <div class="services-grid1" style="border-radius: 10px; background-color: rgba(27, 38, 49, 0.9);;">
-
-                 <div class="card-large">
-
-                 <img src="images/06-07-2023-pic-2-final.png" class="img-fluid p-3" style="border-radius:30px"/> 
-                    
-                 </div>
-
-                 <div class="card">
-                     <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                         <img src="images/security.jpg" style="width: 40px; height: auto;border-radius:5px"/>
-                     </div>
-                     <h2 style="color:  #1B2631;">Are you unsure if everything is in order in and around your IT infrastructure?</h2>
-                     <p>
-                         Eliminate doubt with one of our security audits and keep doubts at bay by subscribing to one of our proactive contracts, whereby we constantly monitor everything and effectively take away one of your concerns.
-                     </p>
-                     <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                     <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                 </div>
-
-                 <div class="card">
-                      <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                         <img src="images/security.jpg" style="width: 40px; height: auto;border-radius:5px"/>
-                     </div>
-                     <h2 style="color:  #1B2631;">Do you want to keep hackers and viruses out?</h2>
-                     <p>
-                         This can easily be remedied by using the right hardware and software, which is then correctly configured to keep your so-called “Surface of attack” as small as possible.
-                     </p>
-                     <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                     <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                 </div>
-
-                 <div class="card">
-                      <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                         <img src="images/security.jpg" style="width: 40px; height: auto;border-radius:5px"/>
-                     </div>
-                     <h2 style="color:  #1B2631;">Was your Microsoft 365 account hacked?</h2>
-                     <p>
-                         This can easily be avoided in the future. Contact us so we can repair the damage and prevent it from happening again.
-                     </p>
-                     <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                     <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                 </div>
-
-                 <div class="card">
-                      <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                         <img src="images/security.jpg" style="width: 40px; height: auto;border-radius:5px"/>
-                     </div>
-                     <h2 style="color:  #1B2631;">Unlimited internet access is dangerous and unproductive.</h2>
-                     <p>
-                         Through a properly sized firewall and after an analysis of your working methods, we ensure the correct configuration of that firewall, allowing you to work in complete safety and with maximum productivity.
-                     </p>
-                     <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                     <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                 </div>
-
-                 <div class="card">
-                      <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                         <img src="images/security.jpg" style="width: 40px; height: auto;border-radius:5px"/>
-                     </div>
-                     <h2 style="color:  #1B2631;">Google says your website is unsafe?</h2>
-                     <p>
-                         We can ensure that your website offers a secure connection, thereby earning the trust of Google and the world.
-                     </p>
-                     <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                     <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                 </div>
-
-             </div>
-             <br><br>
-         </div>
-
-     </section>
-
-                                                <!-- Hardware -->
-                                                <div id="hardware">
-
-                                                    <section style="background-color:">
-                                                        <div class="container">
-
-                                                            <div>
-                                                                <h1 class="display-5 fw-bold text-center" style="color: #D9A426; ">Hardware</h1>
-                                                                
-
-                                                            <div class="" style="background-color: rgba(27, 38, 49, 0.9); ">
-                                                                <div class="container" style="padding-top: ">
-                                                                    <div class="row align-items-center card">
-                                                                        <div class="row align-items-center">
-                                                                            <div class="col-md-6 text-center text-md-start">
-                                                                                <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                                                                                    <img src="images/hardware.jpg" style="width: 40px; height: auto; border-radius:5px"/>
-
-                                                                                </div>
-                                                                                <h2 fw-bold" style="color: #1B2631;">Your computers are getting old, but you don't quite know what to do about it?</h2>
-                                                                                <p>
-                                                                                   We take care of the analysis of your working methods and the resulting needs, after which we can offer you the right hardware and make it ready for operation. All this for a clearly agreed amount.
-                                                                                </p>
-                                                                                <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                                                                                <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                                                                            </div>
-                                                                            <div class="col-md-6 text-center text-center text-md-end">
-                                                                                <img src="images/hardware-development-hardware-repair.png" class="img-fluid p-3" style="border-radius:30px" />
-                                                                            </div>
-
-                                                                        </div>
-                                                                    </div>
-
-                                                                </div>
-                                                            </div>
-
-                                                    </section>
-
-                                                    <section style="background-color:">
-
-                                                        <div class="container mt-5">
-                                                            <div class="" style="background-color: rgba(27, 38, 49, 0.9); ">
-                                                                <div class="container" style="padding-top:">
-                                                                    <div class="row align-items-center card">
-                                                                        <div class="row align-items-center">
-                                                                            <div class="col-md-6 text-center text-md-start">
-                                                                                <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                                                                                    <img src="images/hardware.jpg" style="width: 40px; height: auto; border-radius:5px"/>
-                                                                                </div>
-                                                                                <h2 fw-bold" style="color: #1B2631;">Is your Wi-Fi coverage not optimal?</h2>
-                                                                                <p>
-                                                                                    An analysis of your setup and any potential interference from your neighbors can provide us with the necessary information to offer you the right solution for worry-free Wi-Fi coverage everywhere.
-                                                                                </p>
-                                                                                <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                                                                                <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                                                                            </div>
-                                                                            <div class="col-md-6 text-center text-center text-md-end">
-                                                                                <img src="images/wifi-internet-problem-modem-repair-internet-connection-secure-connection.png" class="img-fluid p-3" style="border-radius:30px"/>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-
-                                                    </section>
-
-
-                                                    <!-- Advice / Consulting -->
-                                                    <div id="consulting">
-
-                                                        <section style="background-color:">
-
-                                                            <div class="container mt-5">
-                                                                <div>
-                                                                    <h1 class="display-5 fw-bold text-center" style="color: #D9A426; ">Advice/Consulting</h1>
-
-
-                                                                <div class="services-grid" style="border-radius: 10px; background-color: rgba(27, 38, 49, 0.9);">
-
-                                                                    <div class="card">
-                                                                         <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                                                                            <img src="images/advice.jpg" style="width: 40px; height: auto; border-radius:5px"/>
-
-                                                                        </div>
-                                                                        <h2 style="color: #1B2631;">You have taken over an existing environment, and what now?</h2>
-                                                                        <p>
-                                                                            Call in one of our experts, and we will guide you to where you want to be in the most cost-effective and efficient way. rhoncus, sem quam semper libero, sit amet adipiscing sem neque sed ipsum.
-                                                                        </p>
-                                                                        <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                                                                        <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                                                                    </div>
-
-                                                                    <div class="card">
-                                                                        <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                                                                            <img src="images/advice.jpg" style="width: 40px; height: auto; border-radius:5px"/>
-
-                                                                        </div>
-                                                                        <h2 style="color: #1B2631;">Move to the cloud or install everything at the office?</h2>
-                                                                        <p>
-                                                                            Cloud, Cloud, Cloud... everyone has been talking about it for the last few years. But is this the right solution for you? It might be, but perhaps it is still too early, or is a solution for your company to be found somewhere between the two? At Vultrix, we are not tied to either solution because we are at home in all these markets. Make an appointment with one of our experts to find an impartial solution for your specific environment.
-                                                                        </p>
-                                                                        <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                                                                        <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                                                                    </div>
-
-                                                                    <div class="card-large d-flex align-items-center justify-content-center">
-                                                                        <img src="images/consultation-advisering.png" class="img-fluid p-3" style="border-radius:30px"/>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-
-                                                        </section>
-
-
-                                                        <!-- Backup -->
-                                                        <div id="backup">
-
-                                                            <section style="background-color:">
-
-                                                                <div class="container mt-5">
-                                                                    <div>
-                                                                        <h1 class="display-5 fw-bold text-center" style="color: #D9A426; ">Backup</h1>
-                                                                        
-
-                                                                    <div class="services-grid1" style="border-radius: 10px; background-color: rgba(27, 38, 49, 0.9);">
-
-                                                                        <div class="card-large">
-                                                                            
-                                                                            <img src="images/backup-back-up-cloud-storage1.png" class="img-fluid p-3" style="border-radius:30px"/> 
-                                                                           
-                                                                        </div>
-
-                                                                        <div class="card">
-                                                                             <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                                                                                <img src="images/backup.jpg" style="width: 40px; height: auto; border-radius:5px"/>
-
-                                                                            </div>
-                                                                            <h2 style="color: #1B2631;">Are you sure that backup of your data is actually working?</h2>
-                                                                            <p>
-                                                                                Let us develop and implement a backup solution that safeguards your data against hackers, natural disasters, hardware failure, fire and water damage, as well as the inevitable human error. All of this in such a way that no one else can access your backup data. 
-                                                                            </p>
-                                                                            <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                                                                            <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                                                                        </div>
-
-                                                                        <div class="card">
-                                                                            <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                                                                                <img src="images/backup.jpg" style="width: 40px; height: auto; border-radius:5px"/>
-                                                                            </div>
-                                                                            <h2 style="color: #1B2631;">Do you have a copy of all your data safely off-site?</h2>
-                                                                            <p>
-                                                                                Our Cloud Backup solution ensures a complete copy of your backup in our data center in Luxembourg, far away from all danger. The backups are sent encrypted and can only be decrypted by restoring the backup.
-                                                                            </p>
-                                                                            <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                                                                            <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                                                                        </div>
-
-                                                                        <div class="card">
-                                                                            <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                                                                                <img src="images/backup.jpg" style="width: 40px; height: auto; border-radius:5px"/>
-                                                                            </div>
-                                                                            <h2 style="color: #1B2631;">A worry-free backup of your data, without any follow-up required from you?</h2>
-                                                                            <p>
-                                                                                We can take care of backing up your server to quickly recover a deleted file or, in the event of a catastrophe, get all your servers back up and running in no time—all without you having to invest any time or worry about it yourself.
-                                                                            </p>
-                                                                            <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                                                                            <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                                                                        </div>
-
-                                                                        <div class="card">
-                                                                           <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                                                                                <img src="images/backup.jpg" style="width: 40px; height: auto; border-radius:5px"/>
-                                                                            </div>
-                                                                            <h2 style="color: #1B2631;">No, not everything is safely stored in OneDrive or SharePoint!</h2>
-                                                                            <p>
-                                                                                Everything you have stored in OneDrive or SharePoint can disappear very quickly, leaving you with no way to recover it. And it doesn't have to be due to hardware failure; it is enough for someone to steal your Microsoft 365 subscription password to delete or encrypt all your files. Do not hesitate to contact us so that we can safeguard your data from all the dangers lurking on the internet.
-                                                                            </p>
-                                                                            <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                                                                            <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                                                                        </div>
-
-                                                                         <div class="card">
-                                                                            <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                                                                                <img src="images/backup.jpg" style="width: 40px; height: auto; border-radius:5px"/>
-                                                                            </div>
-                                                                            <h2 style="color: #1B2631;">All data stored on a Synology NAS?</h2>
-                                                                            <p>
-                                                                                A NAS also needs a backup, because even though it has protection against a defective hard drive, it lacks protection against hackers, viruses, and careless users. Let us ensure that all data is also stored off-site and can be recovered in the event of a catastrophe.
-                                                                            </p>
-                                                                            <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                                                                            <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                                                                        </div>
-
-                                                                    </div>
-                                                                </div>
-
-                                                              
-
-                                                            </section>
-
-                                                            <!-- Virtual Private System -->
-                                                            <div id="virtual">
-
-
-                                                                <section style="background-color:">
-
-                                                                    <div class="container mt-5">
-
-                                                                        <div>
-                                                                            <h1 class="display-5 fw-bold text-center" style="color: #D9A426; ">Virtual Private System</h1>
-                                                                            
-
-                                                                        <div class="services-grid" style="border-radius: 10px; background-color: rgba(27, 38, 49, 0.9);">
-
-                                                                            <div class="card">
-                                                                                <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                                                                                    <img src="images/vps.jpg" style="width: 40px; height: auto; border-radius:5px"/>
-                                                                                </div>
-                                                                                <h2 style="color: #1B2631;">All the benefits of your own server without your own server?</h2>
-                                                                                <p>
-                                                                                    There is no need for powerful laptops and an expensive on-site server when we provide a virtual network in our data center. Just like with your own on-site server and laptops, you work in your own enclosed system, but you only need simple laptops. Contact us, and we can advise you on the feasibility and, of course, the cost of such a setup.
-                                                                                </p>
-                                                                                <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                                                                                <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                                                                            </div>
-
-                                                                            <div class="card">
-                                                                                <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                                                                                    <img src="images/vps.jpg" style="width: 40px; height: auto; border-radius:5px"/>
-                                                                                </div>
-                                                                                <h2 style="color: #1B2631;">Do you want to be able to work as a bookkeeper from anywhere?</h2>
-                                                                                <p>
-                                                                                    This is perfectly possible with our cloud network; we provide a secure network where you can work from anywhere in the world as if you were in the office.
-                                                                                </p>
-                                                                                <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                                                                                <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                                                                            </div>
-
-                                                                            <div class="card-large text-center">
-                                                                                <img src="images/Gemini_Generated_Image_42wmro42wmro42wm.png" class="img-fluid p-3" style="border-radius:30px"/>
-                                                                            </div>
-                                                                        </div>
-
-                                                                    </div>
-                                                                </section>
-
-
-                                                                <!-- Data Recovery -->
-                                                                <div id="data">
-
-
-                                                                    <section style="background-color:">
-
-                                                                        <div class="container" style="padding-top: 50px">
-
-                                                                            <div>
-                                                                                <h1 class="display-5 fw-bold text-center" style="color: #D9A426; ">Data Recovery</h1>
-                                                                               
-                                                                            </div>
-
-                                                                            <div class="" style="background-color: rgba(27, 38, 49, 0.9); ">
-                                                                                <div class="container" style="padding-top: ">
-                                                                                    <div class="row align-items-center card">
-                                                                                        <div class="row align-items-center">
-                                                                                            <div class="col-md-6 text-center text-md-start">
-                                                                                                <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                                                                                                    <img src="images/data.jpg" style="width: 40px; height: auto; border-radius:5px"/>
-                                                                                                </div>
-                                                                                                <h2 fw-bold" style="color: #1B2631;">Your external hard drive has given up the ghost and your photos are gone?</h2>
-                                                                                                <p>
-                                                                                                    Don't worry. Send us the hard drive and we will make sure your memories are back. It is often not too late.
-
-                                                                                                </p>
-                                                                                                <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                                                                                                <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                                                                                            </div>
-                                                                                            <div class="col-md-6 text-center text-center text-md-end">
-                                                                                                <img src="images/hardware-harddrive-storage.png" class="img-fluid p-3" style="border-radius:30px" />
-
-                                                                                            </div>
-
-                                                                                        </div>
-                                                                                    </div>
-
-                                                                                </div>
-                                                                            </div>
-
-                                                                    </section>
-
-
-                                                                    <!-- Email Signature -->
-                                                                    <div id="email">
-
-                                                                        <section style="background-color:">
-                                                                            <div class="container mt-5">
-
-                                                                                <div>
-                                                                                    <h1 class="display-5 fw-bold text-center" style="color: #D9A426; ">Email Signature</h1>
-                                                                                   
-                                                                                </div>
-
-                                                                                <div class="" style="background-color: rgba(27, 38, 49, 0.9); ">
-                                                                                    <div class="container" style="padding-top: ">
-                                                                                        <div class="row align-items-center card">
-                                                                                            <div class="row align-items-center">
-                                                                                                <div class="col-md-6 text-center text-md-start">
-                                                                                                   <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                                                                                                        <img src="images/email.jpg" style="width: 40px; height: auto; border-radius:5px"/>
-                                                                                                    </div>
-                                                                                                    <h2 fw-bold" style="color: #1B2631;">Send all your employees' emails with a signature of your choosing?</h2>
-                                                                                                    <p>
-                                                                                                        Whether it concerns the right new logo, the correct phone numbers, or a monthly promotion: Vultrix can help you get and keep this in order with a centrally managed signature policy.
-
-                                                                                                    </p>
-                                                                                                    <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                                                                                                    <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                                                                                                </div>
-                                                                                                <div class="col-md-6 text-center text-center text-md-end">
-                                                                                                    <img src="images/email-template-email-signature.png" class="img-fluid p-3" style="border-radius:30px" />
-
-                                                                                                </div>
-
-                                                                                            </div>
-                                                                                        </div>
-
-                                                                                    </div>
-                                                                                </div>
-
-                                                                        </section>
-
-                                                                        <!-- Spam Filter -->
-                                                                        <div id="spam">
-
-                                                                            <section style="background-color:">
-                                                                                <div class="container mt-5">
-
-                                                                                    <div>
-                                                                                        <h1 class="display-5 fw-bold text-center" style="color: #D9A426; ">Spam Filter</h1>
-                                                                                        
-                                                                                    </div>
-
-                                                                                    <div class="" style="background-color: rgba(27, 38, 49, 0.9); ">
-                                                                                        <div class="container" style="padding-top: ">
-                                                                                            <div class="row align-items-center card">
-                                                                                                <div class="row align-items-center">
-                                                                                                    <div class="col-md-6 text-center text-md-start">
-                                                                                                        <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                                                                                                            <img src="images/spam.jpg" style="width: 40px; height: auto; border-radius:5px"/>
-
-                                                                                                        </div>
-                                                                                                        <h2 fw-bold" style="color: #1B2631;">Block spam emails but still keep an overview?</h2>
-                                                                                                        <p>
-                                                                                                            The spam filter keeps all emails for 45 days, so if you are missing an email, you can easily search through all emails you have or have not received using keywords.
-
-                                                                                                        </p>
-                                                                                                        <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                                                                                                        <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                                                                                                    </div>
-                                                                                                    <div class="col-md-6 text-center text-center text-md-end">
-                                                                                                        <img src="images/spamfilter-spam-emails-bad-emails.png" class="img-fluid p-3" style="border-radius:30px"/>
-
-                                                                                                    </div>
-
-                                                                                                </div>
-                                                                                            </div>
-
-                                                                                        </div>
-                                                                                    </div>
-
-                                                                            </section>
-
-                                                                            <!-- Apple Support -->
-                                                                            <div id="apple">
-
-                                                                                <section style="background-color:">
-                                                                                    <div class="container mt-5">
-
-                                                                                        <div>
-                                                                                            <h1 class="display-5 fw-bold text-center" style="color: #D9A426; ">Apple Support</h1>
-                                                                                           
-                                                                                        </div>
-
-                                                                                        <div class="" style="background-color: rgba(27, 38, 49, 0.9); ">
-                                                                                            <div class="container" style="padding-top: ">
-                                                                                                <div class="row align-items-center card">
-                                                                                                    <div class="row align-items-center">
-                                                                                                        <div class="col-md-6 text-center text-md-start">
-                                                                                                             <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                                                                                                                <img src="images/apple.jpg" style="width: 40px; height: auto; border-radius:5px"/>
-
-                                                                                                            </div>
-                                                                                                            <h2 fw-bold" style="color: #1B2631;">Do you work with Apple computers at work?</h2>
-                                                                                                            <p>
-                                                                                                               You have chosen to work with a Mac, but are finding it a bit difficult to find the right support? We can offer you the right solutions and support to integrate it into a corporate network or in the cloud with Microsoft 365.
-
-                                                                                                            </p>
-                                                                                                            <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                                                                                                            <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                                                                                                        </div>
-                                                                                                        <div class="col-md-6 text-center text-center text-md-end">
-                                                                                                            <img src="images/yameen-apple-420.png" class="img-fluid p-3" style="border-radius:30px" />
-                                                                                                        </div>
-
-                                                                                                    </div>
-                                                                                                </div>
-
-                                                                                            </div>
-                                                                                        </div>
-
-                                                                                </section>
-
-
-                                                                                <!-- Training -->
-                                                                                <div id="training">
-
-
-                                                                                    <section style="background-color:">
-
-                                                                                        <div class="container mt-5">
-
-                                                                                            <div>
-                                                                                                <h1 class="display-5 fw-bold text-center" style="color: #D9A426; ">Training</h1>
-                                                                                                
-                                                                                            </div>
-
-                                                                                            <div class="services-grid" style="border-radius: 10px; background-color: rgba(27, 38, 49, 0.9);">
-
-                                                                                                <div class="card">
-                                                                                                   <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                                                                                                        <img src="images/training.jpg" style="width: 40px; height: auto; border-radius:5px"/>
-                                                                                                    </div>
-
-                                                                                                    <h2 style="color: #1B2631;">Are you making optimal use of your Microsoft 365 subscriptions?</h2>
-                                                                                                    <p>
-                                                                                                        We can provide you and your employees with the necessary training to make the most of your Microsoft 365 subscriptions within your business and the way you want to work.
-                                                                                                    </p>
-                                                                                                    <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                                                                                                    <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                                                                                                    <img src="images/microsoft-360-solution.png" class="img-fluid p-3" style="border-radius:30px" />
-                                                                                                </div>
-
-                                                                                                <div class="card">
-                                                                                                     <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                                                                                                        <img src="images/training.jpg" style="width: 40px; height: auto; border-radius:5px"/>
-                                                                                                    </div>
-                                                                                                    <h2 style="color: #1B2631;">Does everyone in your company know how to use two-factor authentication with many cloud services?</h2>
-                                                                                                    <p>
-                                                                                                        A short training course can work wonders and take your data security to a new level. We teach you how to set this up and use it easily, instantly protecting you against password theft and manipulation of your employees.
-                                                                                                    </p>
-                                                                                                    <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                                                                                                    <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                                                                                                    <img src="images/cloud-document-management.png" class="img-fluid p-3" style="border-radius:30px" />
-                                                                                                </div>
-
-                                                                                                <div class="card">
-                                                                                                     <div class="icon-box bento-card p-1" style="border: 2px solid ; display: inline-block; line-height: 0;">
-                                                                                                        <img src="images/training.jpg" style="width: 40px; height: auto; border-radius:5px"/>
-                                                                                                    </div>
-                                                                                                    <h2 style="color: #1B2631;">Do you want to collaborate with external parties on the same documents?</h2>
-                                                                                                    <p>
-                                                                                                        We can provide you with what is necessary to work on documents in the cloud, but even more importantly: train you to get started with full confidence through proper training.
-                                                                                                    </p>
-                                                                                                    <h3 class="bold" style="color: #1B2631;">Want to know more?</h3>
-                                                                                                    <a href="contact.html#contactform" class="btn btn-custom-gold btn-lg fs-5">CLICK HERE</a>
-                                                                                                    <img src="images/cloud-two-way-authentication.png" class="img-fluid p-3" style="border-radius:30px" />
-                                                                                                </div>
-                                                                                            </div>
-
-                                                                                        </div>
-                                                                                    </section>
-
-
-                                                                                    <!-- Contact Us -->
-                                                                                    <div id="contact">
-
-                                                                                        <section style="background-color:">
-
-                                                                                            <div class="container mt-5 text-center text-center text-md-start">
-
-                                                                                                <div>
-                                                                                                    <h1 class="display-5 fw-bold text-center" style="color: #D9A426; ">Contact Us</h1>
-                                                                                                   
-                                                                                               
-                                                                                        <div class="card3" style="background-color: rgba(27, 38, 49, 0.9);">
-                                                                                            <h3 fw-bold" style="color: #D9A426;">Vultrix U.A.E.</h3>
-                                                                                            <div class="box">
-                                                                                                <i class="fa fa-map-marker" aria-hidden="true">
-                                                                                                <div class="info">
-                                                                                                    <h3 fw-bold" style="color: #D9A426;">Address</h3>
-                                                                                                    <p style="color: #F5F5F5;">Dubai</p>
-                                                                                                </div>
-                                                                                            </div>
-                                                                                            <div class="box">
-                                                                                                <i class="fa fa-phone" aria-hidden="true"></i>
-                                                                                                <div class="info">
-                                                                                                    <h3 fw-bold" style="color: #D9A426;">Telephone</font></font></h3>
-                                                                                                     <p style="color: #F5F5F5;">+971 501592590</p>
-                                                                                                </div>
-                                                                                            </div>
-                                                                                            <div class="MapContainer ">
-                                                                                                <p>
-                                                                                                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d462560.6885452271!2d54.8971455074813!3d25.07627893287003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f43496ad9c645%3A0xbde66e5084295162!2sDubai!5e0!3m2!1sen!2sae!4v1772545623418!5m2!1sen!2sae" width="100%" height="450" style="border:0; border-radius:20px" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                                                                                                </p>
-                                                                                            </div>
-                                                                                        </div>
-
-
-                                                                                        <div class="text-white text-center mt-5">
-                                                                                            <h1 class="display-5 fw-bold text-center" style="color: #D9A426; ">Stay informed. Stay secure. Stay ahead. Follow us.</h1>
-                                                                                            <img src="images/facebook.svg" style="width: 50px;" alt="Facebook" />
-                                                                                            <img src="images/instagram.svg" style="width: 50px;" alt="Instagram" />
-                                                                                            <img src="images/linkedin.svg" style="width: 50px;" alt="LinkedIn" />
-                                                                                        </div>
-                                                                                        <br>
- 
-                                                                                </div>
-
-<button id="scrollTopBtn" title="Go to top">
-  <div class="glow-point"></div>
-  <span class="arrow">&#8593;</span>
-</button>
-
-</div>
-<div>
-
-
-                                                                        <nav class=" navbar navbar-expand-sm navbar-dark futuristic-nav" style="background-color: #0D2533">
-
-                                                                            <div class="container justify-content-center">
-                                                                                <span class="navbar-text">
-
-                                                                                    &copy; 2026 - Vultrix - Privacy
-
-
-                                                                                </span>
-
-                                                                                </section>
-
-</nav>
-</div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-                                                                                <script>
-                                                                                    // Paste the JavaScript code here
-                                                                                    const scrollTopBtn = document.getElementById("scrollTopBtn");
-
-                                                                                    // Show the button when the user scrolls down 200px from the top
-                                                                                    window.onscroll = function () {
-                                                                                        if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-                                                                                            scrollTopBtn.style.display = "block";
-                                                                                        } else {
-                                                                                            scrollTopBtn.style.display = "none";
-                                                                                        }
-                                                                                    };
-
-                                                                                    // When the user clicks the button, scroll to the top
-                                                                                    scrollTopBtn.addEventListener("click", () => {
-                                                                                        window.scrollTo({
-                                                                                            top: 0,
-                                                                                            behavior: "smooth" // This creates the smooth gliding effect
-                                                                                        });
-                                                                                    });
-                                                                                </script>
+                    ${idx < item.nodes.length - 1 ? '<div class="flex justify-center text-cyanv font-mono text-xs">▼ ENCRYPTED INTERCONNECT ▼</div>' : ''}
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    });
+
+    // 4. Service Technical Specs Modal
+    const serviceSpecs = {
+      infra: {
+        tag: 'SPECIFICATION // INFRA-01',
+        title: 'IT Infrastructure & Data Center Engineering',
+        selectValue: 'IT Infrastructure & Servers',
+        summary:
+          'Complete physical and virtual compute architecture designed for mission-critical enterprise workloads, redundant power/network paths, and high-IOPS storage performance.',
+        deliverables: [
+          '✓ Rack-scale server architecture, blade chassis & HCI node deployment',
+          '✓ Enterprise Layer 2/3 switching, BGP routing & structured fiber cabling',
+          '✓ SAN/NAS high-availability storage arrays with automated replication',
+          '✓ Out-of-band IPMI/iDRAC management & environmental telemetry',
+        ],
+        deployment: 'On-Premise / Colocation / Hybrid',
+        sla: '99.99% Hardware & Core Uptime',
+      },
+      cloud: {
+        tag: 'SPECIFICATION // CLOUD-02',
+        title: 'Cloud Migration & Virtualization Orchestration',
+        selectValue: 'Cloud & Virtualization',
+        summary:
+          'Zero-downtime cloud transitions, multi-region Kubernetes clusters, and Infrastructure-as-Code pipelines engineered for elasticity and FinOps governance.',
+        deliverables: [
+          '✓ AWS, Microsoft Azure & Private Cloud landing zone architecture',
+          '✓ VMware vSphere, Proxmox & Kubernetes production cluster orchestration',
+          '✓ Automated Terraform & Ansible infrastructure provisioning',
+          '✓ Cross-region disaster recovery drills & cloud spend optimization',
+        ],
+        deployment: 'Public / Private / Multi-Cloud',
+        sla: '99.99% Multi-AZ Availability',
+      },
+      security: {
+        tag: 'SPECIFICATION // SEC-03',
+        title: 'Network Security, Firewalls & Zero-Trust Defense',
+        selectValue: 'Network Security & Firewalls',
+        summary:
+          'Defense-in-depth cybersecurity posture combining perimeter NGFW appliances, zero-trust identity enforcement, and 24/7 threat detection.',
+        deliverables: [
+          '✓ High-availability Next-Gen Firewall (NGFW) & IPS/IDS tuning',
+          '✓ Zero-Trust Network Access (ZTNA), SD-WAN & encrypted site-to-site VPNs',
+          '✓ Endpoint Detection & Response (EDR) + SIEM log correlation',
+          '✓ Penetration testing, vulnerability remediation & ISO-27001 readiness',
+        ],
+        deployment: 'Edge / Cloud / Endpoint',
+        sla: '< 12 Min Critical Threat Triage',
+      },
+      managed: {
+        tag: 'SPECIFICATION // NOC-04',
+        title: '24/7 Managed IT Support & NOC Operations',
+        selectValue: 'Managed IT Support (24/7 SLA)',
+        summary:
+          'Continuous infrastructure health monitoring, automated OS/application patching, and senior L1–L3 systems engineers operating as an extension of your team.',
+        deliverables: [
+          '✓ 24/7/365 NOC telemetry, automated alerting & incident resolution',
+          '✓ Zero-touch MDM device provisioning & automated security patching',
+          '✓ Microsoft 365 / Google Workspace enterprise administration',
+          '✓ Quarterly vCIO infrastructure roadmaps & capacity forecasting',
+        ],
+        deployment: 'Remote NOC + On-Site Dispatch',
+        sla: 'Guaranteed Response & Resolution SLA',
+      },
+      web: {
+        tag: 'SPECIFICATION // WEB-05',
+        title: 'Enterprise Web & Digital Solutions',
+        selectValue: 'Web & Digital Solutions',
+        summary:
+          'Bespoke, ultra-fast digital platforms, client portals, and interactive web applications engineered with modern front-end frameworks and global edge caching.',
+        deliverables: [
+          '✓ Custom responsive web applications & executive client portals',
+          '✓ Design systems, accessibility compliance & high-conversion UX',
+          '✓ Edge CDN deployment, WAF protection & 99+ Lighthouse performance',
+          '✓ Headless CMS & CRM lead-capture workflow integration',
+        ],
+        deployment: 'Global Edge / Cloud Containers',
+        sla: '99.99% Global Edge Availability',
+      },
+      software: {
+        tag: 'SPECIFICATION // DEV-06',
+        title: 'Custom Enterprise Software & API Integration',
+        selectValue: 'Custom Software & APIs',
+        summary:
+          'Tailored software engineering that connects fragmented internal databases, automates manual operations, and delivers scalable microservices.',
+        deliverables: [
+          '✓ Custom internal dashboards, ERP/CRM connectors & REST/GraphQL APIs',
+          '✓ Automated ETL data pipelines & business workflow orchestration',
+          '✓ Containerized microservices with automated CI/CD & unit testing',
+          '✓ Full source-code ownership, API documentation & security hardening',
+        ],
+        deployment: 'Private Cloud / Dedicated Cluster',
+        sla: 'Enterprise DevSecOps Lifecycle',
+      },
+    };
+
+    let activeSelectedService = 'IT Infrastructure & Servers';
+    const serviceModal = document.getElementById('serviceModal');
+
+    function openServiceModal(key) {
+      const spec = serviceSpecs[key];
+      if (!spec) return;
+      activeSelectedService = spec.selectValue;
+
+      document.getElementById('modalTag').textContent = spec.tag;
+      document.getElementById('modalTitle').textContent = spec.title;
+      document.getElementById('modalSummary').textContent = spec.summary;
+      document.getElementById('modalDeployment').textContent = spec.deployment;
+      document.getElementById('modalSla').textContent = spec.sla;
+
+      const listEl = document.getElementById('modalDeliverables');
+      listEl.innerHTML = spec.deliverables.map((d) => `<li>${d}</li>`).join('');
+
+      serviceModal.classList.remove('hidden');
+      serviceModal.classList.add('flex');
+    }
+
+    function closeServiceModal() {
+      serviceModal.classList.add('hidden');
+      serviceModal.classList.remove('flex');
+    }
+
+    function selectServiceAndClose() {
+      const selectEl = document.getElementById('serviceFocus');
+      if (selectEl && activeSelectedService) {
+        selectEl.value = activeSelectedService;
+      }
+      closeServiceModal();
+    }
+
+    // Close modal on backdrop click or Escape key
+    serviceModal.addEventListener('click', (e) => {
+      if (e.target === serviceModal) closeServiceModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !serviceModal.classList.contains('hidden')) {
+        closeServiceModal();
+      }
+    });
+
+    // 5. Consultation Form Submission Handler (Inline Confirmation Banner)
+    const consultationForm = document.getElementById('consultationForm');
+    const formFeedback = document.getElementById('formFeedback');
+
+    consultationForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      try {
+        const name = document.getElementById('fullName').value.trim();
+        const email = document.getElementById('workEmail').value.trim();
+        const focus = document.getElementById('serviceFocus').value;
+        const ticketId = 'VTX-' + Math.floor(100000 + Math.random() * 900000);
+
+        formFeedback.innerHTML = `
+          <div class="font-bold text-emerald-300 mb-1">✓ CONSULTATION BRIEF LOGGED [${ticketId}]</div>
+          <div>Thank you, <span class="text-white font-semibold">${name}</span>. A Vultrix Solutions Architect specializing in <span class="text-cyanv">${focus}</span> will respond to <span class="text-white">${email}</span> within 2 business hours.</div>
+        `;
+        formFeedback.classList.remove('hidden');
+        consultationForm.reset();
+      } catch (err) {
+        formFeedback.textContent = 'Unable to transmit request at this moment. Please verify all required fields.';
+        formFeedback.classList.remove('hidden');
+      }
+    });
+  </script>
 </body>
 </html>
-
-
-
-
-
-
-<!-- Bootstrap 5 JS (CDN) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-
-
-
-
-
-
-
-
-
-
-
